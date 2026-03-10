@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pricing – Kipa Photography Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--cream:#faf8f4;--beige:#f2ede4;--gold:#c9a96e;--gold-light:#e8d5b0;--charcoal:#2c2c2c;--gray:#888;--white:#ffffff;--shadow:0 8px 40px rgba(0,0,0,0.08);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(250,248,244,0.85);border-bottom:1px solid rgba(201,169,110,0.15);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--charcoal);text-decoration:none;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--charcoal);font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-cta{background:var(--gold);color:var(--white)!important;padding:10px 24px;border-radius:50px;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{display:block;width:25px;height:2px;background:var(--charcoal);}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(250,248,244,0.97);backdrop-filter:blur(20px);padding:2rem 5%;z-index:999;}
+.mobile-menu.open{display:block;}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:1.2rem;}
+.mobile-menu a{text-decoration:none;color:var(--charcoal);font-size:1rem;font-weight:500;text-transform:uppercase;}
+@media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}}
+
+.page-hero{padding:140px 5% 60px;text-align:center;background:linear-gradient(180deg,var(--beige) 0%,var(--cream) 100%);}
+.page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:300;margin-bottom:.8rem;}
+.page-hero h1 em{font-style:italic;color:var(--gold);}
+.gold-line{width:60px;height:2px;background:var(--gold);margin:1.2rem auto;}
+.page-hero p{color:var(--gray);font-size:1rem;}
+
+.pricing-section{padding:5rem 5%;}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1100px;margin:0 auto;}
+.pricing-card{background:var(--white);border-radius:24px;padding:2.5rem;box-shadow:var(--shadow);border:2px solid transparent;transition:all .4s;position:relative;overflow:hidden;}
+.pricing-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold-light);}
+.pricing-card:hover{transform:translateY(-8px);border-color:var(--gold-light);box-shadow:0 20px 60px rgba(201,169,110,0.2);}
+.pricing-card.popular{border-color:var(--gold);transform:scale(1.03);}
+.pricing-card.popular::before{background:var(--gold);}
+.popular-badge{position:absolute;top:1.5rem;right:1.5rem;background:var(--gold);color:#fff;padding:4px 14px;border-radius:50px;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;}
+.pricing-icon{font-size:2.5rem;margin-bottom:1rem;}
+.pricing-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;margin-bottom:.5rem;}
+.pricing-tagline{color:var(--gray);font-size:.85rem;margin-bottom:1.5rem;}
+.pricing-price{margin-bottom:1.5rem;}
+.pricing-price .currency{font-size:1.2rem;color:var(--gold);vertical-align:top;line-height:2;}
+.pricing-price .amount{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:600;color:var(--charcoal);line-height:1;}
+.pricing-features{list-style:none;margin-bottom:2rem;display:flex;flex-direction:column;gap:.8rem;}
+.pricing-features li{display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:var(--charcoal);}
+.pricing-features li.included::before{content:'✓';color:var(--gold);font-weight:700;}
+.pricing-features li.excluded{opacity:.4;}
+.pricing-features li.excluded::before{content:'✗';color:var(--gray);}
+.btn-price{display:block;text-align:center;padding:14px;background:transparent;border:2px solid var(--gold);color:var(--gold);text-decoration:none;border-radius:50px;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:all .3s;}
+.btn-price:hover,.pricing-card.popular .btn-price{background:var(--gold);color:#fff;}
+.pricing-card.popular:hover .btn-price{background:#b8935a;}
+
+.add-ons{padding:3rem 5% 5rem;max-width:1100px;margin:0 auto;}
+.add-ons h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:400;text-align:center;margin-bottom:.5rem;}
+.add-ons p{text-align:center;color:var(--gray);margin-bottom:2.5rem;}
+.addon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.addon-card{background:var(--white);border-radius:16px;padding:1.5rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.05);border:1px solid rgba(201,169,110,.15);transition:all .3s;}
+.addon-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+.addon-icon{font-size:1.8rem;margin-bottom:.8rem;}
+.addon-name{font-weight:600;font-size:.9rem;margin-bottom:.3rem;}
+.addon-price{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.3rem;}
+
+.faq-section{padding:3rem 5% 5rem;max-width:800px;margin:0 auto;}
+.faq-section h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:400;text-align:center;margin-bottom:2.5rem;}
+.faq-item{border-bottom:1px solid var(--gold-light);padding:1.2rem 0;}
+.faq-question{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:500;font-size:.95rem;}
+.faq-question:hover{color:var(--gold);}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--gray);font-size:.9rem;line-height:1.7;}
+.faq-item.open .faq-answer{max-height:200px;padding-top:.8rem;}
+.faq-icon{transition:transform .3s;font-size:1.2rem;color:var(--gold);}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
+.fade-in.visible{opacity:1;transform:none;}
+.whatsapp-float{position:fixed;bottom:2rem;right:2rem;z-index:9998;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;text-decoration:none;box-shadow:0 8px 25px rgba(37,211,102,.4);}
+footer{background:var(--charcoal);color:#ccc;padding:3rem 5%;text-align:center;}
+footer .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#fff;margin-bottom:1rem;}
+footer .footer-logo span{color:var(--gold);}
+footer p{font-size:.85rem;opacity:.6;margin-top:.5rem;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Kipa<span>.</span>Studio</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html" class="active">Pricing</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="client-portal.html" class="nav-cta">Client Portal</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="client-portal.html">Client Portal</a></li>
+  </ul>
+</div>
+
+<section class="page-hero fade-in">
+  <h1>Simple, Honest <em>Pricing</em></h1>
+  <div class="gold-line"></div>
+  <p>Transparent packages designed to fit every story and every budget</p>
+</section>
+
+<section class="pricing-section">
+  <div class="pricing-grid">
+
+    <div class="pricing-card fade-in">
+      <div class="pricing-icon">🌸</div>
+      <div class="pricing-name">Basic</div>
+      <div class="pricing-tagline">Perfect for simple sessions</div>
+      <div class="pricing-price">
+        <span class="currency">₹</span><span class="amount">5,000</span>
+      </div>
+      <ul class="pricing-features">
+        <li class="included">1 hour shoot session</li>
+        <li class="included">15 premium edited photos</li>
+        <li class="included">Online gallery delivery</li>
+        <li class="included">High resolution files</li>
+        <li class="included">1 location</li>
+        <li class="excluded">Studio lighting setup</li>
+        <li class="excluded">Pre-wedding shoot</li>
+        <li class="excluded">Print album</li>
+      </ul>
+      <a href="booking.html" class="btn-price">Choose Basic</a>
+    </div>
+
+    <div class="pricing-card popular fade-in">
+      <div class="popular-badge">Most Popular</div>
+      <div class="pricing-icon">✨</div>
+      <div class="pricing-name">Standard</div>
+      <div class="pricing-tagline">Our most loved package</div>
+      <div class="pricing-price">
+        <span class="currency">₹</span><span class="amount">10,000</span>
+      </div>
+      <ul class="pricing-features">
+        <li class="included">2 hour shoot session</li>
+        <li class="included">40 premium edited photos</li>
+        <li class="included">Professional studio lighting</li>
+        <li class="included">Online gallery delivery</li>
+        <li class="included">2 locations</li>
+        <li class="included">Multiple outfit changes</li>
+        <li class="included">Skin retouching</li>
+        <li class="excluded">Print album</li>
+      </ul>
+      <a href="booking.html" class="btn-price">Choose Standard</a>
+    </div>
+
+    <div class="pricing-card fade-in">
+      <div class="pricing-icon">👑</div>
+      <div class="pricing-name">Premium</div>
+      <div class="pricing-tagline">The complete experience</div>
+      <div class="pricing-price">
+        <span class="currency">₹</span><span class="amount">20,000</span>
+      </div>
+      <ul class="pricing-features">
+        <li class="included">4 hour shoot session</li>
+        <li class="included">Unlimited edited photos</li>
+        <li class="included">Premium cinematic editing</li>
+        <li class="included">Multiple locations</li>
+        <li class="included">Luxury print album</li>
+        <li class="included">Pre-session consultation</li>
+        <li class="included">Priority delivery (48 hrs)</li>
+        <li class="included">2 professional photographers</li>
+      </ul>
+      <a href="booking.html" class="btn-price">Choose Premium</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="add-ons">
+  <h2>Add-On <em style="font-style:italic;color:var(--gold)">Services</em></h2>
+  <div class="gold-line"></div>
+  <p>Customize your package with these premium additions</p>
+  <div class="addon-grid">
+    <div class="addon-card fade-in">
+      <div class="addon-icon">📔</div>
+      <div class="addon-name">Luxury Album</div>
+      <div class="addon-price">+₹3,000</div>
+    </div>
+    <div class="addon-card fade-in">
+      <div class="addon-icon">🎬</div>
+      <div class="addon-name">Highlight Reel</div>
+      <div class="addon-price">+₹5,000</div>
+    </div>
+    <div class="addon-card fade-in">
+      <div class="addon-icon">🖼️</div>
+      <div class="addon-name">Canvas Print</div>
+      <div class="addon-price">+₹2,000</div>
+    </div>
+    <div class="addon-card fade-in">
+      <div class="addon-icon">⚡</div>
+      <div class="addon-name">Rush Delivery</div>
+      <div class="addon-price">+₹1,500</div>
+    </div>
+    <div class="addon-card fade-in">
+      <div class="addon-icon">🎨</div>
+      <div class="addon-name">Artistic Edits</div>
+      <div class="addon-price">+₹2,500</div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <h2>Frequently Asked <em style="font-style:italic;color:var(--gold)">Questions</em></h2>
+  <div class="gold-line" style="margin-bottom:0;"></div>
+  
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFaq(this)">
+      How do I book a session? <span class="faq-icon">+</span>
+    </div>
+    <div class="faq-answer">Simply visit our booking page, fill in your details and preferred date. We'll confirm within 24 hours via WhatsApp or email.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFaq(this)">
+      How long does photo delivery take? <span class="faq-icon">+</span>
+    </div>
+    <div class="faq-answer">Standard delivery is 7–10 business days. Premium package includes 48-hour priority delivery. Rush delivery add-on is available for all packages.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFaq(this)">
+      Do you travel for shoots? <span class="faq-icon">+</span>
+    </div>
+    <div class="faq-answer">Yes! We travel within the city at no extra charge. Outstation shoots are available with travel costs quoted separately.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFaq(this)">
+      What is your cancellation policy? <span class="faq-icon">+</span>
+    </div>
+    <div class="faq-answer">Cancellations 7+ days before the session receive a full refund. Cancellations within 7 days are eligible for rescheduling. No-shows are non-refundable.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFaq(this)">
+      Can I customize a package? <span class="faq-icon">+</span>
+    </div>
+    <div class="faq-answer">Absolutely! We love creating custom packages. Contact us on WhatsApp to discuss your specific needs and we'll design something perfect for you.</div>
+  </div>
+</section>
+
+<a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank">💬</a>
+
+<footer>
+  <div class="footer-logo">Kipa<span>.</span>Studio</div>
+  <p>Capturing moments that last forever</p>
+  <p>© 2025 Kipa Photography Studio. All rights reserved.</p>
+</footer>
+
+<script>
+function toggleFaq(el){
+  const item=el.parentElement;
+  item.classList.toggle('open');
+}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

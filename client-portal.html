@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Client Portal – Kipa Photography Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --cream: #faf8f4;
+      --beige: #f2ede4;
+      --gold: #c9a84c;
+      --gold-light: #e8d5a3;
+      --brown: #7a5c3a;
+      --text-dark: #2a2118;
+      --text-mid: #6b5c4e;
+      --text-soft: #9e8e80;
+      --white: #ffffff;
+      --shadow: 0 8px 40px rgba(122,92,58,0.10);
+      --radius: 18px;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:'Jost',sans-serif;
+      background:var(--cream);
+      color:var(--text-dark);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:999;
+      background:rgba(250,248,244,0.88);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(201,168,76,0.18);
+      padding:0 5%;
+      display:flex; align-items:center; justify-content:space-between;
+      height:70px;
+    }
+    .nav-logo {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.55rem; font-weight:600; color:var(--text-dark);
+      text-decoration:none; letter-spacing:.04em;
+    }
+    .nav-logo span { color:var(--gold); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a {
+      font-size:.88rem; font-weight:500; letter-spacing:.07em;
+      text-transform:uppercase; color:var(--text-mid);
+      text-decoration:none; position:relative; transition:color .3s;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-3px; left:0;
+      width:0; height:1.5px; background:var(--gold); transition:width .3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color:var(--gold); }
+    .nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+    .nav-portal-btn {
+      background:var(--gold); color:#fff !important;
+      padding:7px 20px; border-radius:50px;
+      transition:background .3s,transform .2s !important;
+    }
+    .nav-portal-btn::after { display:none !important; }
+    .nav-portal-btn:hover { background:var(--brown) !important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--text-dark); border-radius:2px; transition:all .3s; }
+    .mobile-menu {
+      display:none; position:fixed; top:70px; left:0; right:0;
+      background:rgba(250,248,244,0.97); backdrop-filter:blur(20px);
+      flex-direction:column; padding:2rem 5%; gap:1.2rem; z-index:998;
+      border-bottom:1px solid rgba(201,168,76,0.15);
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a {
+      font-size:1rem; font-weight:500; color:var(--text-mid);
+      text-decoration:none; letter-spacing:.06em; text-transform:uppercase;
+      padding:10px 0; border-bottom:1px solid rgba(201,168,76,0.12);
+      transition:color .3s;
+    }
+    .mobile-menu a:hover { color:var(--gold); }
+    @media(max-width:900px){
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+    }
+
+    /* ── PORTAL HERO / SPLIT LAYOUT ── */
+    .portal-wrapper {
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+    }
+    @media(max-width:860px){ .portal-wrapper { grid-template-columns:1fr; } }
+
+    /* Left decorative panel */
+    .portal-left {
+      background: linear-gradient(160deg, #2a2118 0%, #4a3628 50%, #7a5c3a 100%);
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      padding:100px 60px 60px;
+      position:relative; overflow:hidden;
+    }
+    .portal-left::before {
+      content:'';
+      position:absolute; top:-100px; right:-100px;
+      width:400px; height:400px;
+      background:radial-gradient(circle, rgba(201,168,76,0.20) 0%, transparent 65%);
+      border-radius:50%;
+    }
+    .portal-left::after {
+      content:'';
+      position:absolute; bottom:-80px; left:-80px;
+      width:300px; height:300px;
+      background:radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 65%);
+      border-radius:50%;
+    }
+    .portal-left-content { position:relative; z-index:1; text-align:center; }
+    .portal-brand {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.2rem; font-weight:600;
+      color:#fff; letter-spacing:.04em; margin-bottom:.3rem;
+    }
+    .portal-brand span { color:var(--gold); }
+    .portal-tagline {
+      font-size:.82rem; letter-spacing:.18em; text-transform:uppercase;
+      color:rgba(255,255,255,0.5); margin-bottom:3rem;
+    }
+    .portal-illustration {
+      width:220px; height:220px; margin:0 auto 2.5rem;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(201,168,76,0.25);
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      position:relative;
+      animation:float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}
+    }
+    .portal-illustration i {
+      font-size:5rem; color:var(--gold); opacity:.85;
+    }
+    .portal-illustration::before {
+      content:'';
+      position:absolute; inset:-14px;
+      border-radius:50%;
+      border:1px solid rgba(201,168,76,0.15);
+    }
+    .portal-illustration::after {
+      content:'';
+      position:absolute; inset:-28px;
+      border-radius:50%;
+      border:1px solid rgba(201,168,76,0.07);
+    }
+    .portal-features { text-align:left; margin-top:.5rem; }
+    .portal-feature {
+      display:flex; align-items:center; gap:.85rem;
+      margin-bottom:1rem; color:rgba(255,255,255,0.75);
+      font-size:.9rem;
+    }
+    .portal-feature i { color:var(--gold); font-size:.85rem; width:16px; }
+    @media(max-width:860px){ .portal-left { display:none; } }
+
+    /* Right form panel */
+    .portal-right {
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      padding:100px 60px 60px;
+      background:var(--cream);
+      position:relative;
+    }
+    @media(max-width:600px){ .portal-right { padding:100px 24px 60px; } }
+    .portal-right-inner { width:100%; max-width:400px; }
+
+    /* Tab switcher */
+    .auth-tabs {
+      display:flex; background:var(--beige);
+      border-radius:50px; padding:4px; margin-bottom:2.5rem;
+      border:1px solid rgba(201,168,76,0.18);
+    }
+    .auth-tab {
+      flex:1; padding:10px 20px;
+      border:none; background:transparent;
+      font-family:'Jost',sans-serif; font-size:.85rem;
+      font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+      color:var(--text-soft); cursor:pointer; border-radius:50px;
+      transition:all .3s;
+    }
+    .auth-tab.active {
+      background:var(--white);
+      color:var(--text-dark);
+      box-shadow:0 2px 12px rgba(122,92,58,0.12);
+    }
+
+    /* Form panels */
+    .auth-panel { display:none; }
+    .auth-panel.active { display:block; animation:fadeUp .4s ease; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    .auth-heading {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2rem; font-weight:600; color:var(--text-dark);
+      margin-bottom:.4rem;
+    }
+    .auth-heading em { color:var(--gold); font-style:italic; }
+    .auth-subtext {
+      font-size:.9rem; color:var(--text-soft); margin-bottom:2rem; line-height:1.6;
+    }
+
+    /* Form elements */
+    .form-group { display:flex; flex-direction:column; gap:.5rem; margin-bottom:1.3rem; }
+    .form-group label {
+      font-size:.76rem; font-weight:600; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--text-mid);
+    }
+    .input-wrap {
+      position:relative; display:flex; align-items:center;
+    }
+    .input-wrap i {
+      position:absolute; left:14px; color:var(--text-soft);
+      font-size:.85rem; pointer-events:none;
+      transition:color .3s;
+    }
+    .form-group input {
+      width:100%; background:var(--beige);
+      border:1.5px solid transparent; border-radius:12px;
+      padding:13px 14px 13px 42px;
+      font-family:'Jost',sans-serif; font-size:.93rem;
+      color:var(--text-dark); outline:none;
+      transition:border-color .3s, box-shadow .3s, background .3s;
+    }
+    .form-group input::placeholder { color:var(--text-soft); }
+    .form-group input:focus {
+      border-color:var(--gold);
+      box-shadow:0 0 0 3px rgba(201,168,76,0.12);
+      background:#fff;
+    }
+    .form-group input:focus + i,
+    .input-wrap:focus-within i { color:var(--gold); }
+    .input-wrap i { left:14px; }
+    .input-wrap input { padding-left:42px; }
+    .toggle-pw {
+      position:absolute; right:14px;
+      background:none; border:none; cursor:pointer;
+      color:var(--text-soft); font-size:.85rem;
+      transition:color .3s; z-index:1;
+    }
+    .toggle-pw:hover { color:var(--gold); }
+
+    .forgot-link {
+      display:block; text-align:right;
+      font-size:.82rem; color:var(--gold);
+      text-decoration:none; margin-top:-.5rem; margin-bottom:1.3rem;
+      transition:color .3s;
+    }
+    .forgot-link:hover { color:var(--brown); }
+
+    .auth-btn {
+      width:100%; padding:14px;
+      background:linear-gradient(135deg,var(--gold),#e8c870);
+      border:none; border-radius:12px;
+      font-family:'Jost',sans-serif; font-size:.95rem;
+      font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+      color:#fff; cursor:pointer;
+      box-shadow:0 6px 24px rgba(201,168,76,0.35);
+      display:flex; align-items:center; justify-content:center; gap:.6rem;
+      transition:transform .2s, box-shadow .3s;
+    }
+    .auth-btn:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(201,168,76,0.45); }
+
+    /* Demo credentials hint */
+    .demo-hint {
+      margin-top:1.8rem;
+      background:rgba(201,168,76,0.06);
+      border:1px solid rgba(201,168,76,0.18);
+      border-radius:12px; padding:1rem 1.2rem;
+    }
+    .demo-hint h5 {
+      font-size:.75rem; font-weight:600; letter-spacing:.1em;
+      text-transform:uppercase; color:var(--gold); margin-bottom:.5rem;
+      display:flex; align-items:center; gap:.5rem;
+    }
+    .demo-hint p { font-size:.85rem; color:var(--text-mid); line-height:1.7; }
+    .demo-hint code {
+      background:rgba(201,168,76,0.12); padding:1px 6px;
+      border-radius:4px; font-family:monospace; color:var(--brown);
+    }
+
+    /* Error / success state */
+    .auth-error {
+      display:none; background:rgba(220,50,50,0.08);
+      border:1px solid rgba(220,50,50,0.22);
+      border-radius:10px; padding:.9rem 1rem;
+      font-size:.88rem; color:#c0392b;
+      margin-bottom:1rem;
+      animation:fadeUp .3s ease;
+    }
+    .auth-error.show { display:flex; align-items:center; gap:.7rem; }
+
+    /* Register note */
+    .register-note {
+      text-align:center; font-size:.87rem; color:var(--text-soft);
+      margin-top:1.5rem;
+    }
+    .register-note a { color:var(--gold); text-decoration:none; font-weight:500; }
+    .register-note a:hover { text-decoration:underline; }
+
+    /* Admin link */
+    .admin-link-bar {
+      margin-top:2.5rem; text-align:center;
+      padding-top:1.5rem;
+      border-top:1px solid rgba(201,168,76,0.15);
+    }
+    .admin-link-bar a {
+      font-size:.82rem; color:var(--text-soft); text-decoration:none;
+      display:inline-flex; align-items:center; gap:.4rem;
+      transition:color .3s;
+    }
+    .admin-link-bar a:hover { color:var(--gold); }
+
+    /* ── FLOATING WHATSAPP ── */
+    .wa-float {
+      position:fixed; bottom:28px; right:28px; z-index:1000;
+      width:54px; height:54px; border-radius:50%;
+      background:#25d366; color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.4rem; text-decoration:none;
+      box-shadow:0 6px 24px rgba(37,211,102,0.45);
+      animation:waPulse 2s infinite;
+    }
+    .wa-float:hover { transform:scale(1.1); }
+    @keyframes waPulse {
+      0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.45)}
+      50%{box-shadow:0 6px 40px rgba(37,211,102,0.70)}
+    }
+
+    /* FOOTER */
+    footer {
+      background:var(--text-dark); color:rgba(255,255,255,0.5);
+      text-align:center; padding:1.6rem 5%;
+      font-size:.82rem;
+    }
+    footer a { color:var(--gold); text-decoration:none; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">Kipa<span>.</span>Photography</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="client-portal.html" class="nav-portal-btn active">Client Portal</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="services.html">Services</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="booking.html">Booking</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="client-portal.html">Client Portal</a>
+</div>
+
+<!-- PORTAL LAYOUT -->
+<div class="portal-wrapper">
+
+  <!-- LEFT PANEL -->
+  <div class="portal-left">
+    <div class="portal-left-content">
+      <div class="portal-brand">Kipa<span>.</span>Photography</div>
+      <div class="portal-tagline">Your Private Gallery Awaits</div>
+      <div class="portal-illustration">
+        <i class="fas fa-camera-retro"></i>
+      </div>
+      <div class="portal-features">
+        <div class="portal-feature">
+          <i class="fas fa-lock"></i>
+          <span>Secure & private photo access</span>
+        </div>
+        <div class="portal-feature">
+          <i class="fas fa-download"></i>
+          <span>Download high-resolution images</span>
+        </div>
+        <div class="portal-feature">
+          <i class="fas fa-images"></i>
+          <span>Browse your complete gallery</span>
+        </div>
+        <div class="portal-feature">
+          <i class="fas fa-star"></i>
+          <span>Premium quality, beautifully edited</span>
+        </div>
+        <div class="portal-feature">
+          <i class="fas fa-share-alt"></i>
+          <span>Easy sharing with family & friends</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="portal-right">
+    <div class="portal-right-inner">
+
+      <!-- Tab Switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="registerTab" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN PANEL -->
+      <div class="auth-panel active" id="loginPanel">
+        <h2 class="auth-heading">Welcome <em>Back</em></h2>
+        <p class="auth-subtext">Sign in to access your private photo gallery and download your memories.</p>
+
+        <div class="auth-error" id="loginError">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="loginErrorMsg">Invalid email or password.</span>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="login-email" placeholder="your@email.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="login-password" placeholder="••••••••" required/>
+              <button type="button" class="toggle-pw" onclick="togglePw('login-password',this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <a href="#" class="forgot-link">Forgot your password?</a>
+          <button type="submit" class="auth-btn">
+            <i class="fas fa-sign-in-alt"></i> Sign In to Gallery
+          </button>
+        </form>
+
+        <div class="demo-hint">
+          <h5><i class="fas fa-info-circle"></i> Demo Credentials</h5>
+          <p>
+            <strong>Email:</strong> <code>client@demo.com</code><br>
+            <strong>Password:</strong> <code>client123</code>
+          </p>
+        </div>
+
+        <div class="register-note">
+          Don't have an account? <a href="#" onclick="switchTab('register')">Request access</a>
+        </div>
+      </div>
+
+      <!-- REGISTER PANEL -->
+      <div class="auth-panel" id="registerPanel">
+        <h2 class="auth-heading">Create <em>Account</em></h2>
+        <p class="auth-subtext">New client? Register to access your private gallery once your session is complete.</p>
+
+        <div class="auth-error" id="registerError">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="registerErrorMsg">This email is already registered.</span>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label>Full Name</label>
+            <div class="input-wrap">
+              <i class="fas fa-user"></i>
+              <input type="text" id="reg-name" placeholder="Your full name" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="reg-email" placeholder="your@email.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <div class="input-wrap">
+              <i class="fas fa-phone"></i>
+              <input type="tel" id="reg-phone" placeholder="+977 00000 00000" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="reg-password" placeholder="Create a password" required/>
+              <button type="button" class="toggle-pw" onclick="togglePw('reg-password',this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="reg-confirm" placeholder="Confirm password" required/>
+            </div>
+          </div>
+          <button type="submit" class="auth-btn">
+            <i class="fas fa-user-plus"></i> Create Account
+          </button>
+        </form>
+
+        <div class="register-note">
+          Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a>
+        </div>
+      </div>
+
+      <!-- Admin link -->
+      <div class="admin-link-bar">
+        <a href="admin-login.html"><i class="fas fa-shield-alt"></i> Admin Login</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919876543210" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  /* ── NAV ── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    const spans = hamburger.querySelectorAll('span');
+    if (mobileMenu.classList.contains('open')) {
+      spans[0].style.transform='rotate(45deg) translate(5px,5px)';
+      spans[1].style.opacity='0';
+      spans[2].style.transform='rotate(-45deg) translate(5px,-5px)';
+    } else {
+      spans.forEach(s=>{ s.style.transform=''; s.style.opacity=''; });
+    }
+  });
+
+  /* ── TABS ── */
+  function switchTab(tab) {
+    document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.auth-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById(tab+'Tab').classList.add('active');
+    document.getElementById(tab+'Panel').classList.add('active');
+    hideErrors();
+  }
+
+  /* ── TOGGLE PW ── */
+  function togglePw(id, btn) {
+    const input = document.getElementById(id);
+    const icon  = btn.querySelector('i');
+    if (input.type === 'password') {
+      input.type='text';
+      icon.className='fas fa-eye-slash';
+    } else {
+      input.type='password';
+      icon.className='fas fa-eye';
+    }
+  }
+
+  function hideErrors() {
+    document.getElementById('loginError').classList.remove('show');
+    document.getElementById('registerError').classList.remove('show');
+  }
+
+  /* ── DEFAULT DEMO CLIENT ── */
+  function seedDefaultClient() {
+    const clients = JSON.parse(localStorage.getItem('clientAccounts') || '[]');
+    const exists  = clients.find(c => c.email === 'client@demo.com');
+    if (!exists) {
+      clients.push({
+        name:'Demo Client',
+        email:'client@demo.com',
+        phone:'+977 90000 00000',
+        password:'client123',
+        gallery:[
+          { id:1, title:'Wedding Gallery', category:'Wedding', images:[
+            'https://picsum.photos/seed/w1/800/600',
+            'https://picsum.photos/seed/w2/800/600',
+            'https://picsum.photos/seed/w3/800/600',
+            'https://picsum.photos/seed/w4/800/600',
+            'https://picsum.photos/seed/w5/800/600',
+            'https://picsum.photos/seed/w6/800/600',
+          ]},
+          { id:2, title:'Portrait Session', category:'Portrait', images:[
+            'https://picsum.photos/seed/p1/800/600',
+            'https://picsum.photos/seed/p2/800/600',
+            'https://picsum.photos/seed/p3/800/600',
+          ]},
+          { id:3, title:'Baby Shoot', category:'Baby', images:[
+            'https://picsum.photos/seed/b1/800/600',
+            'https://picsum.photos/seed/b2/800/600',
+            'https://picsum.photos/seed/b3/800/600',
+            'https://picsum.photos/seed/b4/800/600',
+          ]},
+        ],
+        joinDate: new Date().toLocaleDateString()
+      });
+      localStorage.setItem('clientAccounts', JSON.stringify(clients));
+    }
+  }
+  seedDefaultClient();
+
+  /* ── LOGIN FORM ── */
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    hideErrors();
+    const email    = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    if (!email || !password) {
+      showError('loginError','loginErrorMsg','Please fill in all fields.');
+      return;
+    }
+    const clients = JSON.parse(localStorage.getItem('clientAccounts') || '[]');
+    const client  = clients.find(c => c.email === email && c.password === password);
+    if (client) {
+      sessionStorage.setItem('loggedInClient', JSON.stringify(client));
+      showSuccess();
+      setTimeout(() => { window.location.href = 'client-gallery.html'; }, 1200);
+    } else {
+      showError('loginError','loginErrorMsg','Invalid email or password. Please try again.');
+    }
+  });
+
+  /* ── REGISTER FORM ── */
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    hideErrors();
+    const name     = document.getElementById('reg-name').value.trim();
+    const email    = document.getElementById('reg-email').value.trim();
+    const phone    = document.getElementById('reg-phone').value.trim();
+    const password = document.getElementById('reg-password').value;
+    const confirm  = document.getElementById('reg-confirm').value;
+    if (!name || !email || !phone || !password) {
+      showError('registerError','registerErrorMsg','Please fill in all required fields.');
+      return;
+    }
+    if (password !== confirm) {
+      showError('registerError','registerErrorMsg','Passwords do not match.');
+      return;
+    }
+    if (password.length < 6) {
+      showError('registerError','registerErrorMsg','Password must be at least 6 characters.');
+      return;
+    }
+    const clients = JSON.parse(localStorage.getItem('clientAccounts') || '[]');
+    if (clients.find(c => c.email === email)) {
+      showError('registerError','registerErrorMsg','This email is already registered.');
+      return;
+    }
+    clients.push({ name, email, phone, password, gallery:[], joinDate: new Date().toLocaleDateString() });
+    localStorage.setItem('clientAccounts', JSON.stringify(clients));
+    alert('✅ Account created successfully! You can now sign in.');
+    switchTab('login');
+    document.getElementById('login-email').value = email;
+  });
+
+  function showError(boxId, msgId, msg) {
+    document.getElementById(msgId).textContent = msg;
+    document.getElementById(boxId).classList.add('show');
+  }
+  function showSuccess() {
+    const btn = document.querySelector('#loginForm .auth-btn');
+    btn.innerHTML = '<i class="fas fa-check-circle"></i> Logging in...';
+    btn.style.background = '#2ecc71';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us – Kipa Photography Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --cream: #faf8f4;
+      --beige: #f2ede4;
+      --gold: #c9a84c;
+      --gold-light: #e8d5a3;
+      --brown: #7a5c3a;
+      --text-dark: #2a2118;
+      --text-mid: #6b5c4e;
+      --text-soft: #9e8e80;
+      --white: #ffffff;
+      --shadow: 0 8px 40px rgba(122,92,58,0.10);
+      --radius: 18px;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:999;
+      background: rgba(250,248,244,0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+      padding: 0 5%;
+      display: flex; align-items:center; justify-content:space-between;
+      height: 70px;
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(122,92,58,0.10); }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem; font-weight:600; color: var(--text-dark);
+      text-decoration:none; letter-spacing:.04em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a {
+      font-size:.88rem; font-weight:500; letter-spacing:.07em;
+      text-transform:uppercase; color: var(--text-mid);
+      text-decoration:none; position:relative; transition:color .3s;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-3px; left:0;
+      width:0; height:1.5px; background:var(--gold); transition:width .3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color:var(--gold); }
+    .nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+    .nav-portal-btn {
+      background: var(--gold); color:#fff !important;
+      padding: 7px 20px; border-radius:50px;
+      transition: background .3s, transform .2s !important;
+    }
+    .nav-portal-btn::after { display:none !important; }
+    .nav-portal-btn:hover { background: var(--brown) !important; transform:translateY(-1px); }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--text-dark); border-radius:2px; transition:all .3s; }
+    .mobile-menu {
+      display:none; position:fixed; top:70px; left:0; right:0;
+      background: rgba(250,248,244,0.97); backdrop-filter:blur(20px);
+      flex-direction:column; padding:2rem 5%; gap:1.2rem; z-index:998;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      animation: slideDown .3s ease;
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a {
+      font-size:1rem; font-weight:500; color:var(--text-mid);
+      text-decoration:none; letter-spacing:.06em; text-transform:uppercase;
+      padding: 10px 0; border-bottom:1px solid rgba(201,168,76,0.12);
+      transition:color .3s;
+    }
+    .mobile-menu a:hover { color:var(--gold); }
+    @keyframes slideDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+    @media(max-width:900px){
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      margin-top:70px;
+      background: linear-gradient(135deg, #f7f3ec 0%, #ede6d8 100%);
+      padding: 80px 5% 60px;
+      text-align:center;
+      position:relative; overflow:hidden;
+    }
+    .page-header::before {
+      content:'';
+      position:absolute; top:-60px; right:-60px;
+      width:280px; height:280px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      border-radius:50%;
+    }
+    .page-header-tag {
+      display:inline-block;
+      font-size:.75rem; font-weight:600; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--gold);
+      background: rgba(201,168,76,0.12);
+      padding:6px 20px; border-radius:50px; margin-bottom:1.2rem;
+    }
+    .page-header h1 {
+      font-family:'Cormorant Garamond', serif;
+      font-size:clamp(2.4rem, 5vw, 3.6rem); font-weight:600;
+      color:var(--text-dark); line-height:1.15;
+      margin-bottom:.8rem;
+    }
+    .page-header h1 em { color:var(--gold); font-style:italic; }
+    .page-header p {
+      font-size:1rem; color:var(--text-soft); max-width:520px; margin:0 auto;
+      line-height:1.7;
+    }
+    .breadcrumb {
+      display:flex; align-items:center; justify-content:center;
+      gap:.5rem; margin-top:1.5rem; font-size:.82rem;
+      color:var(--text-soft);
+    }
+    .breadcrumb a { color:var(--gold); text-decoration:none; }
+    .breadcrumb span { color:var(--text-soft); }
+
+    /* ── CONTACT MAIN ── */
+    .contact-main {
+      max-width:1200px; margin:0 auto;
+      padding: 80px 5%;
+      display:grid; grid-template-columns:1fr 1.4fr; gap:60px;
+      align-items:start;
+    }
+    @media(max-width:900px){
+      .contact-main { grid-template-columns:1fr; gap:40px; }
+    }
+
+    /* ── INFO COLUMN ── */
+    .contact-info h2 {
+      font-family:'Cormorant Garamond', serif;
+      font-size:2rem; font-weight:600; color:var(--text-dark);
+      margin-bottom:.6rem;
+    }
+    .contact-info h2 em { color:var(--gold); font-style:italic; }
+    .contact-info > p {
+      font-size:.95rem; color:var(--text-soft); line-height:1.8;
+      margin-bottom:2.5rem;
+    }
+    .info-cards { display:flex; flex-direction:column; gap:1.2rem; }
+    .info-card {
+      background:var(--white); border-radius:var(--radius);
+      padding:1.4rem 1.6rem;
+      display:flex; align-items:flex-start; gap:1.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(201,168,76,0.10);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .info-card:hover { transform:translateY(-3px); box-shadow:0 16px 50px rgba(122,92,58,0.13); }
+    .info-icon {
+      width:46px; height:46px; border-radius:12px;
+      background: linear-gradient(135deg, var(--gold), #e8c870);
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0;
+      box-shadow:0 4px 14px rgba(201,168,76,0.30);
+    }
+    .info-icon i { color:#fff; font-size:.95rem; }
+    .info-text h4 {
+      font-size:.8rem; font-weight:600; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--gold); margin-bottom:.35rem;
+    }
+    .info-text p, .info-text a {
+      font-size:.93rem; color:var(--text-mid); line-height:1.6;
+      text-decoration:none; transition:color .3s;
+    }
+    .info-text a:hover { color:var(--gold); }
+
+    /* Social Links */
+    .social-section { margin-top:2.5rem; }
+    .social-section h4 {
+      font-size:.8rem; font-weight:600; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--text-soft); margin-bottom:1rem;
+    }
+    .social-links { display:flex; gap:1rem; }
+    .social-link {
+      width:42px; height:42px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      text-decoration:none; font-size:1rem;
+      transition:transform .3s, box-shadow .3s;
+      border: 1px solid rgba(201,168,76,0.20);
+    }
+    .social-link:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.12); }
+    .social-link.instagram { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:#fff; }
+    .social-link.whatsapp  { background:#25d366; color:#fff; }
+    .social-link.facebook  { background:#1877f2; color:#fff; }
+    .social-link.youtube   { background:#ff0000; color:#fff; }
+
+    /* ── CONTACT FORM ── */
+    .contact-form-wrap {
+      background:var(--white); border-radius:24px;
+      padding:2.8rem; box-shadow: var(--shadow);
+      border:1px solid rgba(201,168,76,0.12);
+    }
+    .form-header { margin-bottom:2rem; }
+    .form-header h3 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.7rem; font-weight:600; color:var(--text-dark);
+      margin-bottom:.4rem;
+    }
+    .form-header p { font-size:.9rem; color:var(--text-soft); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+    @media(max-width:600px){ .form-row { grid-template-columns:1fr; } }
+    .form-group { display:flex; flex-direction:column; gap:.5rem; margin-bottom:1.2rem; }
+    .form-group label {
+      font-size:.78rem; font-weight:600; letter-spacing:.1em;
+      text-transform:uppercase; color:var(--text-mid);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--beige); border:1.5px solid transparent;
+      border-radius:12px; padding:12px 16px;
+      font-family:'Jost',sans-serif; font-size:.93rem;
+      color:var(--text-dark); outline:none;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color:var(--text-soft); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+      background:#fff;
+    }
+    .form-group textarea { resize:vertical; min-height:120px; }
+    .form-group select { cursor:pointer; }
+    .submit-btn {
+      width:100%; padding:15px;
+      background: linear-gradient(135deg, var(--gold), #e8c870);
+      border:none; border-radius:12px;
+      font-family:'Jost',sans-serif; font-size:.95rem;
+      font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+      color:#fff; cursor:pointer;
+      box-shadow: 0 6px 24px rgba(201,168,76,0.35);
+      transition: transform .2s, box-shadow .3s;
+      display:flex; align-items:center; justify-content:center; gap:.6rem;
+      margin-top:.5rem;
+    }
+    .submit-btn:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(201,168,76,0.45); }
+    .submit-btn:active { transform:translateY(0); }
+    .success-msg {
+      display:none; text-align:center; padding:1.5rem;
+      background: linear-gradient(135deg,rgba(201,168,76,0.08),rgba(201,168,76,0.04));
+      border-radius:12px; border:1px solid rgba(201,168,76,0.25);
+      color:var(--gold); font-weight:500; margin-top:1rem;
+      animation: fadeIn .4s ease;
+    }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── MAP SECTION ── */
+    .map-section { padding:0 5% 80px; max-width:1200px; margin:0 auto; }
+    .map-section h2 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.9rem; font-weight:600; color:var(--text-dark);
+      margin-bottom:.5rem;
+    }
+    .map-section h2 em { color:var(--gold); font-style:italic; }
+    .map-section > p { font-size:.9rem; color:var(--text-soft); margin-bottom:1.8rem; }
+    .map-wrap {
+      border-radius:24px; overflow:hidden;
+      box-shadow:var(--shadow); border:1px solid rgba(201,168,76,0.12);
+      height:360px;
+    }
+    .map-wrap iframe { width:100%; height:100%; border:none; }
+
+    /* ── WORKING HOURS ── */
+    .hours-section {
+      max-width:1200px; margin:0 auto 80px;
+      padding:0 5%;
+      display:grid; grid-template-columns:1fr 1fr; gap:40px;
+    }
+    @media(max-width:700px){ .hours-section { grid-template-columns:1fr; } }
+    .hours-card, .quick-card {
+      background:var(--white); border-radius:var(--radius);
+      padding:2rem 2.2rem; box-shadow:var(--shadow);
+      border:1px solid rgba(201,168,76,0.10);
+    }
+    .hours-card h3, .quick-card h3 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.35rem; font-weight:600; color:var(--text-dark);
+      margin-bottom:1.4rem;
+      display:flex; align-items:center; gap:.7rem;
+    }
+    .hours-card h3 i, .quick-card h3 i { color:var(--gold); }
+    .hours-row {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:10px 0; border-bottom:1px solid rgba(201,168,76,0.10);
+      font-size:.9rem;
+    }
+    .hours-row:last-child { border-bottom:none; }
+    .hours-row .day { color:var(--text-mid); font-weight:500; }
+    .hours-row .time { color:var(--gold); font-weight:600; }
+    .hours-row .closed { color:var(--text-soft); }
+    .quick-actions { display:flex; flex-direction:column; gap:1rem; }
+    .quick-action-btn {
+      display:flex; align-items:center; gap:1rem;
+      padding:14px 18px; border-radius:12px;
+      text-decoration:none; font-size:.93rem; font-weight:500;
+      transition:transform .3s, box-shadow .3s;
+    }
+    .quick-action-btn i { width:20px; text-align:center; font-size:1.1rem; }
+    .quick-action-btn.whatsapp { background:#25d366; color:#fff; }
+    .quick-action-btn.call { background:linear-gradient(135deg,var(--gold),#e8c870); color:#fff; }
+    .quick-action-btn.email-btn { background:var(--beige); color:var(--text-dark); border:1px solid rgba(201,168,76,0.2); }
+    .quick-action-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.12); }
+
+    /* ── FLOATING WHATSAPP ── */
+    .wa-float {
+      position:fixed; bottom:28px; right:28px; z-index:1000;
+      width:56px; height:56px; border-radius:50%;
+      background:#25d366; color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.5rem; text-decoration:none;
+      box-shadow:0 6px 24px rgba(37,211,102,0.45);
+      animation:waPulse 2s infinite;
+      transition:transform .3s;
+    }
+    .wa-float:hover { transform:scale(1.1); }
+    @keyframes waPulse {
+      0%,100%{ box-shadow:0 6px 24px rgba(37,211,102,0.45); }
+      50%{ box-shadow:0 6px 40px rgba(37,211,102,0.70); }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark); color:rgba(255,255,255,0.6);
+      text-align:center; padding:2.2rem 5%;
+      font-size:.85rem; letter-spacing:.03em;
+    }
+    footer a { color:var(--gold); text-decoration:none; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">Kipa<span>.</span>Photography</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="client-portal.html" class="nav-portal-btn">Client Portal</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="services.html">Services</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="booking.html">Booking</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="client-portal.html">Client Portal</a>
+</div>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="page-header-tag">Get In Touch</div>
+  <h1>Let's Create Something <em>Beautiful</em></h1>
+  <p>Have a question or ready to book a session? We'd love to hear from you. Reach out and let's start planning your perfect shoot.</p>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <span>Contact</span>
+  </div>
+</section>
+
+<!-- CONTACT MAIN -->
+<section class="contact-main">
+
+  <!-- Info Column -->
+  <div class="contact-info reveal">
+    <h2>Studio <em>Information</em></h2>
+    <p>Visit us, call us, or drop a message — we're always happy to chat about your photography needs.</p>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="info-text">
+          <h4>Studio Address</h4>
+          <p>Tandi Chitwan Main Road</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="info-text">
+          <h4>Phone Number</h4>
+          <a href="tel:+977 9745389960">+977 9745389960 </a><br>
+          <a href="tel:+977 9745389960">+977 9745389960</a>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+        <div class="info-text">
+          <h4>Email Address</h4>
+          <a href="mailto:hello@Kipaphotography.in">hello@Kipaphotography.in</a><br>
+          <a href="mailto:bookings@Kipaphotography.in">bookings@Kipaphotography.in</a>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i class="fab fa-instagram"></i></div>
+        <div class="info-text">
+          <h4>Instagram</h4>
+          <a href="https://instagram.com/Kipaphotography" target="_blank">@Kipaphotography</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="social-section">
+      <h4>Follow Our Work</h4>
+      <div class="social-links">
+        <a href="#" class="social-link instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social-link facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link youtube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Column -->
+  <div class="contact-form-wrap reveal" style="transition-delay:.15s">
+    <div class="form-header">
+      <h3>Send Us a Message</h3>
+      <p>Fill out the form and we'll get back to you within 24 hours.</p>
+    </div>
+    <form id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="cf-name" placeholder="Your full name" required/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="cf-phone" placeholder="+977 00000 00000" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="cf-email" placeholder="your@email.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="cf-subject">
+          <option value="">— Select a subject —</option>
+          <option>Wedding Photography Enquiry</option>
+          <option>Portrait Session</option>
+          <option>Baby Shoot Enquiry</option>
+          <option>Event Coverage</option>
+          <option>Package Pricing</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message *</label>
+        <textarea id="cf-message" placeholder="Tell us about your photography requirements..." required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">
+        <i class="fas fa-paper-plane"></i> Send Message
+      </button>
+      <div class="success-msg" id="successMsg">
+        <i class="fas fa-check-circle" style="font-size:1.4rem;display:block;margin-bottom:.5rem;"></i>
+        Thank you! Your message has been sent. We'll reply shortly.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- WORKING HOURS + QUICK CONTACT -->
+<section class="hours-section reveal">
+  <div class="hours-card">
+    <h3><i class="fas fa-clock"></i> Working Hours</h3>
+    <div class="hours-row"><span class="day">Monday</span><span class="time">9:00 AM – 7:00 PM</span></div>
+    <div class="hours-row"><span class="day">Tuesday</span><span class="time">9:00 AM – 7:00 PM</span></div>
+    <div class="hours-row"><span class="day">Wednesday</span><span class="time">9:00 AM – 7:00 PM</span></div>
+    <div class="hours-row"><span class="day">Thursday</span><span class="time">9:00 AM – 7:00 PM</span></div>
+    <div class="hours-row"><span class="day">Friday</span><span class="time">9:00 AM – 8:00 PM</span></div>
+    <div class="hours-row"><span class="day">Saturday</span><span class="time">8:00 AM – 9:00 PM</span></div>
+    <div class="hours-row"><span class="day">Sunday</span><span class="closed">By Appointment Only</span></div>
+  </div>
+  <div class="quick-card">
+    <h3><i class="fas fa-bolt"></i> Quick Contact</h3>
+    <div class="quick-actions">
+      <a href="https://wa.me/919876543210?text=Hi%20Kipa!%20I%27d%20like%20to%20book%20a%20photography%20session." target="_blank" class="quick-action-btn whatsapp">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+      </a>
+      <a href="tel:+977 9745389960" class="quick-action-btn call">
+        <i class="fas fa-phone-alt"></i> Call Us Now
+      </a>
+      <a href="mailto:hello@Kipaphotography.in" class="quick-action-btn email-btn">
+        <i class="fas fa-envelope"></i> Send Email
+      </a>
+      <a href="booking.html" class="quick-action-btn" style="background:var(--beige);color:var(--text-dark);border:1px solid rgba(201,168,76,0.2);">
+        <i class="fas fa-calendar-alt" style="color:var(--gold)"></i> Book a Session
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section reveal">
+  <h2>Find Our <em>Studio</em></h2>
+  <p>Located in the heart of Pune, easily accessible by road and public transport.</p>
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d220.9433838428988!2d84.51597794869554!3d27.621600854825395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2snp!4v1772858647052!5m2!1sen!2snp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919876543210?text=Hi%20Kipa!%20I%20found%20you%20on%20your%20website%20and%20want%20to%20book%20a%20session." class="wa-float" target="_blank" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <a href="index.html">Kipa Photography Studio</a>. All rights reserved. Made with ❤️ in Pune.</p>
+</footer>
+
+<script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    const spans = hamburger.querySelectorAll('span');
+    if (mobileMenu.classList.contains('open')) {
+      spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+    } else {
+      spans.forEach(s => { s.style.transform=''; s.style.opacity=''; });
+    }
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Contact form
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name    = document.getElementById('cf-name').value.trim();
+    const phone   = document.getElementById('cf-phone').value.trim();
+    const email   = document.getElementById('cf-email').value.trim();
+    const message = document.getElementById('cf-message').value.trim();
+    if (!name || !phone || !email || !message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    const contacts = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+    contacts.push({
+      name, phone, email,
+      subject: document.getElementById('cf-subject').value,
+      message,
+      date: new Date().toLocaleDateString()
+    });
+    localStorage.setItem('contactMessages', JSON.stringify(contacts));
+    document.getElementById('successMsg').style.display = 'block';
+    this.reset();
+    setTimeout(() => {
+      document.getElementById('successMsg').style.display = 'none';
+    }, 5000);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Services – Kipa Photography Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--cream:#faf8f4;--beige:#f2ede4;--gold:#c9a96e;--gold-light:#e8d5b0;--charcoal:#2c2c2c;--gray:#888;--white:#ffffff;--shadow:0 8px 40px rgba(0,0,0,0.08);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(250,248,244,0.85);border-bottom:1px solid rgba(201,169,110,0.15);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--charcoal);text-decoration:none;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--charcoal);font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-cta{background:var(--gold);color:var(--white)!important;padding:10px 24px;border-radius:50px;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{display:block;width:25px;height:2px;background:var(--charcoal);}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(250,248,244,0.97);backdrop-filter:blur(20px);padding:2rem 5%;z-index:999;border-bottom:1px solid var(--gold-light);}
+.mobile-menu.open{display:block;}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:1.2rem;}
+.mobile-menu a{text-decoration:none;color:var(--charcoal);font-size:1rem;font-weight:500;text-transform:uppercase;}
+@media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}}
+
+.page-hero{padding:140px 5% 60px;text-align:center;background:linear-gradient(180deg,var(--beige) 0%,var(--cream) 100%);}
+.page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:300;margin-bottom:.8rem;}
+.page-hero h1 em{font-style:italic;color:var(--gold);}
+.gold-line{width:60px;height:2px;background:var(--gold);margin:1.2rem auto;}
+.page-hero p{color:var(--gray);font-size:1rem;font-weight:300;}
+
+.services-section{padding:5rem 5%;}
+.services-grid{display:grid;gap:4rem;max-width:1200px;margin:0 auto;}
+.service-card{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:3rem;background:var(--white);border-radius:20px;box-shadow:var(--shadow);border:1px solid rgba(201,169,110,0.1);transition:transform .3s;}
+.service-card:hover{transform:translateY(-6px);}
+.service-card.reverse{direction:rtl;}
+.service-card.reverse>*{direction:ltr;}
+.service-visual{border-radius:16px;overflow:hidden;position:relative;}
+.service-placeholder{height:320px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;border-radius:16px;}
+.service-icon-large{font-size:4rem;}
+.service-content{}
+.service-tag{display:inline-block;background:rgba(201,169,110,0.15);color:var(--gold);padding:6px 16px;border-radius:50px;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;}
+.service-content h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:400;line-height:1.2;margin-bottom:1rem;}
+.service-content p{color:var(--gray);line-height:1.8;margin-bottom:1.5rem;font-size:.95rem;}
+.service-features{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:2rem;}
+.service-features li{display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:var(--charcoal);}
+.service-features li::before{content:'✦';color:var(--gold);font-size:.7rem;}
+.btn-gold{display:inline-block;padding:13px 32px;background:var(--gold);color:#fff;text-decoration:none;border-radius:50px;font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:all .3s;border:none;cursor:pointer;}
+.btn-gold:hover{background:#b8935a;transform:translateY(-2px);}
+
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.fade-in.visible{opacity:1;transform:none;}
+
+.whatsapp-float{position:fixed;bottom:2rem;right:2rem;z-index:9998;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;text-decoration:none;box-shadow:0 8px 25px rgba(37,211,102,.4);animation:waPulse 2s infinite;}
+@keyframes waPulse{0%,100%{box-shadow:0 8px 25px rgba(37,211,102,.4);}50%{box-shadow:0 8px 40px rgba(37,211,102,.7);}}
+
+footer{background:var(--charcoal);color:#ccc;padding:3rem 5%;text-align:center;}
+footer .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#fff;margin-bottom:1rem;}
+footer .footer-logo span{color:var(--gold);}
+footer p{font-size:.85rem;opacity:.6;margin-top:.5rem;}
+
+@media(max-width:900px){
+  .service-card{grid-template-columns:1fr;gap:2rem;}
+  .service-card.reverse{direction:ltr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Kipa<span>.</span>Studio</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="client-portal.html" class="nav-cta">Client Portal</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="client-portal.html">Client Portal</a></li>
+  </ul>
+</div>
+
+<section class="page-hero fade-in">
+  <h1>Our <em>Services</em></h1>
+  <div class="gold-line"></div>
+  <p>Professional photography services tailored to your unique story</p>
+</section>
+
+<section class="services-section">
+  <div class="services-grid">
+
+    <div class="service-card fade-in">
+      <div class="service-visual">
+        <div class="service-placeholder" style="background:linear-gradient(135deg,#f0e6d3,#e0c9a6);">
+          <div class="service-icon-large">💍</div>
+          <p style="color:#a07840;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;">Wedding Photography</p>
+        </div>
+      </div>
+      <div class="service-content">
+        <span class="service-tag">Wedding</span>
+        <h2>Wedding Photography</h2>
+        <p>Your wedding day is the most beautiful chapter of your love story. We capture every candid laugh, every tearful exchange, every stolen glance — preserving memories that will last generations.</p>
+        <ul class="service-features">
+          <li>Full day coverage (8–12 hours)</li>
+          <li>Candid & traditional shots</li>
+          <li>Pre-wedding shoot included</li>
+          <li>Premium edited album delivery</li>
+          <li>2 professional photographers</li>
+          <li>Same-week sneak peek</li>
+        </ul>
+        <a href="booking.html" class="btn-gold">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card reverse fade-in">
+      <div class="service-visual">
+        <div class="service-placeholder" style="background:linear-gradient(135deg,#e8d5c4,#d4b896);">
+          <div class="service-icon-large">🎭</div>
+          <p style="color:#8b5e3c;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;">Portrait Photography</p>
+        </div>
+      </div>
+      <div class="service-content">
+        <span class="service-tag">Portrait</span>
+        <h2>Portrait Photography</h2>
+        <p>Whether it's a professional headshot, personal branding shoot, or artistic portrait — we craft images that reflect your true personality with stunning depth and emotion.</p>
+        <ul class="service-features">
+          <li>1–2 hour studio session</li>
+          <li>Multiple outfit changes</li>
+          <li>Professional lighting setup</li>
+          <li>Skin retouching & editing</li>
+          <li>High-resolution digital files</li>
+          <li>Online gallery delivery</li>
+        </ul>
+        <a href="booking.html" class="btn-gold">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card fade-in">
+      <div class="service-visual">
+        <div class="service-placeholder" style="background:linear-gradient(135deg,#fde8d8,#f5c9a8);">
+          <div class="service-icon-large">👶</div>
+          <p style="color:#c4703a;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;">Baby Shoot</p>
+        </div>
+      </div>
+      <div class="service-content">
+        <span class="service-tag">Baby</span>
+        <h2>Baby Photography</h2>
+        <p>Those tiny fingers, those sleepy smiles, those first moments of wonder — we freeze time so you can relive every precious second of your baby's earliest days forever.</p>
+        <ul class="service-features">
+          <li>Newborn (5–15 days) specialist</li>
+          <li>Safe & cozy studio environment</li>
+          <li>Props & setups included</li>
+          <li>Parent & sibling shots</li>
+          <li>Soft natural lighting</li>
+          <li>Milestone packages available</li>
+        </ul>
+        <a href="booking.html" class="btn-gold">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card reverse fade-in">
+      <div class="service-visual">
+        <div class="service-placeholder" style="background:linear-gradient(135deg,#e8e0d0,#d0c4a8);">
+          <div class="service-icon-large">🎉</div>
+          <p style="color:#7a6840;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;">Event Coverage</p>
+        </div>
+      </div>
+      <div class="service-content">
+        <span class="service-tag">Events</span>
+        <h2>Event Coverage</h2>
+        <p>From intimate birthday celebrations to grand corporate galas — we document the energy, emotion, and excitement of your special events with professional expertise.</p>
+        <ul class="service-features">
+          <li>Birthdays, anniversaries, parties</li>
+          <li>Corporate & brand events</li>
+          <li>Graduation ceremonies</li>
+          <li>Rapid photo delivery</li>
+          <li>Candid & group shots</li>
+          <li>Flexible hourly packages</li>
+        </ul>
+        <a href="booking.html" class="btn-gold">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card fade-in">
+      <div class="service-visual">
+        <div class="service-placeholder" style="background:linear-gradient(135deg,#e4ded4,#c8b89a);">
+          <div class="service-icon-large">👨‍👩‍👧‍👦</div>
+          <p style="color:#6b5230;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;">Family Portrait</p>
+        </div>
+      </div>
+      <div class="service-content">
+        <span class="service-tag">Family</span>
+        <h2>Family Portrait</h2>
+        <p>Families are the most beautiful subjects. We create timeless portraits that capture the warmth, laughter, and love that bind your family together in one perfect frame.</p>
+        <ul class="service-features">
+          <li>Indoor & outdoor sessions</li>
+          <li>Group compositions mastered</li>
+          <li>All ages & family sizes</li>
+          <li>Relaxed, fun atmosphere</li>
+          <li>Wall art & album packages</li>
+          <li>Annual family session discounts</li>
+        </ul>
+        <a href="booking.html" class="btn-gold">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card reverse fade-in">
+      <div class="service-visual">
+        <div class="service-placeholder" style="background:linear-gradient(135deg,#f2e8d8,#dcc8a8);">
+          <div class="service-icon-large">🎓</div>
+          <p style="color:#8a6840;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;">Graduation Shoot</p>
+        </div>
+      </div>
+      <div class="service-content">
+        <span class="service-tag">Graduation</span>
+        <h2>Graduation Shoot</h2>
+        <p>You've worked hard to get here. Celebrate this milestone in style with a dedicated graduation shoot that captures your achievement, pride, and the bright future ahead.</p>
+        <ul class="service-features">
+          <li>Cap & gown formal portraits</li>
+          <li>Casual lifestyle shots</li>
+          <li>Campus location shoots</li>
+          <li>Fast 48-hour delivery</li>
+          <li>Social media ready edits</li>
+          <li>Student-friendly pricing</li>
+        </ul>
+        <a href="booking.html" class="btn-gold">Book Now</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank">💬</a>
+
+<footer>
+  <div class="footer-logo">Kipa<span>.</span>Studio</div>
+  <p>Capturing moments that last forever</p>
+  <p>© 2025 Kipa Photography Studio. All rights reserved.</p>
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

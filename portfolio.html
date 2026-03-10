@@ -1,0 +1,370 @@
+<!-- FILE: portfolio.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — Kipa Photography Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{--cream:#faf7f2;--white:#ffffff;--beige:#f5efe6;--gold:#c9a96e;--gold-light:#e8d5b0;--gold-dark:#a07c45;--warm-gray:#8c8075;--text-dark:#2c2420;--text-mid:#5a4e44;--text-light:#9a8f85;--shadow:rgba(44,36,32,0.1);--shadow-lg:rgba(44,36,32,0.18);--border:rgba(201,169,110,0.25);--glass-bg:rgba(250,247,242,0.82);--radius:16px;--radius-sm:8px;--transition:0.35s cubic-bezier(0.4,0,0.2,1)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    ul{list-style:none}
+    button{cursor:pointer;border:none;background:none;font-family:inherit}
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+    /* NAVBAR */
+    #navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:var(--transition)}
+    #navbar.scrolled{box-shadow:0 4px 30px var(--shadow);height:62px}
+    .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--text-dark);letter-spacing:0.03em}
+    .nav-logo span{color:var(--gold)}
+    .nav-links{display:flex;align-items:center;gap:2rem}
+    .nav-links a{font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-mid);transition:color var(--transition);position:relative}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width var(--transition)}
+    .nav-links a:hover{color:var(--gold-dark)}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+    .nav-links a.active{color:var(--gold-dark)}
+    .nav-cta{background:var(--gold)!important;color:var(--white)!important;padding:8px 20px;border-radius:30px;font-size:0.78rem!important;letter-spacing:0.12em}
+    .nav-cta::after{display:none!important}
+    .nav-cta:hover{background:var(--gold-dark)!important}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:5px}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--text-dark);border-radius:2px;transition:var(--transition)}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:var(--glass-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.5rem 5%;flex-direction:column;gap:1.2rem;z-index:999}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-size:0.9rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-mid);padding:0.4rem 0;border-bottom:1px solid var(--border)}
+    .mobile-menu a:last-child{border:none}
+
+    /* PAGE HERO */
+    .page-hero{
+      padding-top:70px;
+      background:linear-gradient(135deg,var(--beige) 0%,var(--cream) 100%);
+      text-align:center;
+      padding-bottom:4rem;
+      padding-top:calc(70px + 4rem);
+    }
+    .page-tag{font-size:0.72rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+    .page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:300;color:var(--text-dark);margin-bottom:1rem}
+    .page-title em{font-style:italic;color:var(--gold-dark)}
+    .gold-line{width:60px;height:1px;background:var(--gold);margin:1.2rem auto}
+    .page-sub{color:var(--text-light);max-width:500px;margin:0 auto;font-size:0.92rem}
+
+    /* FILTER BAR */
+    .filter-bar{
+      padding:2rem 5%;
+      display:flex;align-items:center;justify-content:center;
+      gap:0.8rem;flex-wrap:wrap;
+      position:sticky;top:70px;z-index:100;
+      background:var(--cream);
+      border-bottom:1px solid var(--border);
+    }
+    .filter-btn{
+      padding:8px 22px;border-radius:50px;
+      border:1px solid var(--border);
+      font-family:'Jost',sans-serif;font-size:0.78rem;
+      font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+      color:var(--text-mid);background:var(--white);
+      transition:var(--transition);cursor:pointer;
+    }
+    .filter-btn:hover,.filter-btn.active{
+      background:var(--gold);color:var(--white);border-color:var(--gold);
+    }
+
+    /* GALLERY GRID */
+    .gallery-section{padding:3rem 5% 6rem}
+    .gallery-grid{
+      columns:4 220px;gap:1.2rem;
+    }
+    .gallery-item{
+      break-inside:avoid;margin-bottom:1.2rem;
+      position:relative;border-radius:var(--radius-sm);overflow:hidden;
+      cursor:pointer;
+    }
+    .gallery-item-inner{
+      width:100%;aspect-ratio:unset;
+      transition:transform 0.5s ease;
+    }
+    .gallery-placeholder{
+      width:100%;
+      display:flex;align-items:center;justify-content:center;
+      border-radius:var(--radius-sm);
+      position:relative;
+      transition:transform 0.5s ease;
+    }
+    .gallery-item:hover .gallery-placeholder{transform:scale(1.04)}
+    .gallery-overlay{
+      position:absolute;inset:0;
+      background:rgba(44,36,32,0);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      transition:var(--transition);
+      border-radius:var(--radius-sm);
+    }
+    .gallery-item:hover .gallery-overlay{background:rgba(44,36,32,0.45)}
+    .gallery-overlay-icon{
+      color:var(--white);font-size:1.5rem;
+      transform:scale(0);transition:transform 0.3s ease;
+    }
+    .gallery-item:hover .gallery-overlay-icon{transform:scale(1)}
+    .gallery-cat-badge{
+      position:absolute;bottom:0.8rem;left:0.8rem;
+      background:rgba(201,169,110,0.9);
+      color:var(--white);font-size:0.65rem;font-weight:500;
+      letter-spacing:0.1em;text-transform:uppercase;
+      padding:3px 10px;border-radius:20px;
+    }
+
+    /* Colored placeholder images */
+    .gp-wedding{background:linear-gradient(135deg,#e8c9a0,#c9a96e)}
+    .gp-portrait{background:linear-gradient(135deg,#f5efe6,#dcc99e)}
+    .gp-events{background:linear-gradient(135deg,#faf7f2,#e8c9a0)}
+    .gp-baby{background:linear-gradient(135deg,#ede0cc,#c9a96e)}
+    .gp-studio{background:linear-gradient(135deg,#f5efe6,#b89456)}
+    .gp-couple{background:linear-gradient(135deg,#faf7f2,#d4b07a)}
+
+    /* LIGHTBOX */
+    .lightbox{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.92);backdrop-filter:blur(10px);align-items:center;justify-content:center}
+    .lightbox.open{display:flex}
+    .lightbox-inner{position:relative;max-width:90vw;max-height:90vh;text-align:center}
+    .lightbox-img-box{
+      width:min(80vw,700px);
+      height:min(80vh,500px);
+      border-radius:8px;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .lightbox-close{position:absolute;top:-2rem;right:0;color:var(--white);font-size:1.5rem;cursor:pointer;transition:var(--transition)}
+    .lightbox-close:hover{color:var(--gold)}
+    .lightbox-nav{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);color:var(--white);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+    .lightbox-nav:hover{background:var(--gold)}
+    .lightbox-prev{left:1rem}
+    .lightbox-next{right:1rem}
+    .lightbox-info{
+      color:rgba(255,255,255,0.6);font-size:0.8rem;margin-top:1rem;letter-spacing:0.1em
+    }
+
+    /* WHATSAPP */
+    .whatsapp-float{position:fixed;bottom:2rem;right:2rem;z-index:900;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 6px 30px rgba(37,211,102,0.4);transition:var(--transition);animation:pulse-wa 3s infinite;text-decoration:none}
+    .whatsapp-float:hover{transform:scale(1.1);background:#128c7e}
+    @keyframes pulse-wa{0%,100%{box-shadow:0 6px 30px rgba(37,211,102,0.4)}50%{box-shadow:0 6px 50px rgba(37,211,102,0.7)}}
+
+    /* FOOTER */
+    .footer{background:var(--text-dark);color:rgba(255,255,255,0.7);padding:4rem 5% 2rem}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+    .footer-brand .nav-logo{color:var(--white)}
+    .footer-brand p{margin-top:1rem;font-size:0.87rem;line-height:1.7;max-width:260px}
+    .footer-social{display:flex;gap:12px;margin-top:1.5rem}
+    .footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:rgba(255,255,255,0.5);transition:var(--transition)}
+    .footer-social a:hover{border-color:var(--gold);color:var(--gold)}
+    .footer-col h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--white);margin-bottom:1.2rem}
+    .footer-col ul li{margin-bottom:0.7rem}
+    .footer-col ul li a{font-size:0.85rem;color:rgba(255,255,255,0.5);transition:color var(--transition)}
+    .footer-col ul li a:hover{color:var(--gold)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.8rem}
+    .footer-bottom a{color:var(--gold)}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+    .reveal.revealed{opacity:1;transform:translateY(0)}
+
+    @media(max-width:768px){
+      .nav-links{display:none}
+      .hamburger{display:flex}
+      .gallery-grid{columns:2 160px}
+      .footer-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:480px){
+      .gallery-grid{columns:2 140px}
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Kipa <span>Photography</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="client-portal.html" class="nav-cta">Client Portal</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="services.html">Services</a>
+  <a href="pricing.html">Pricing</a><a href="booking.html">Booking</a><a href="about.html">About</a>
+  <a href="contact.html">Contact</a><a href="client-portal.html">Client Portal</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-tag">Our Work</div>
+  <h1 class="page-title">Photography <em>Portfolio</em></h1>
+  <div class="gold-line"></div>
+  <p class="page-sub">Explore our collection of timeless moments captured with passion and artistry.</p>
+</section>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="wedding">Wedding</button>
+  <button class="filter-btn" data-filter="portrait">Portrait</button>
+  <button class="filter-btn" data-filter="events">Events</button>
+  <button class="filter-btn" data-filter="baby">Baby</button>
+  <button class="filter-btn" data-filter="studio">Studio</button>
+</div>
+
+<section class="gallery-section">
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Items injected by JS -->
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-nav lightbox-prev" id="lbPrev"><i class="fas fa-chevron-left"></i></button>
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lbClose"><i class="fas fa-times"></i></button>
+    <div class="lightbox-img-box" id="lbImgBox"></div>
+    <div class="lightbox-info" id="lbInfo"></div>
+  </div>
+  <button class="lightbox-nav lightbox-next" id="lbNext"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Kipa <span style="color:var(--gold)">Photography</span></div>
+      <p>A home-based photography studio dedicated to capturing life's most beautiful moments.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Wedding</a></li><li><a href="services.html">Portrait</a></li><li><a href="services.html">Baby Shoots</a></li><li><a href="services.html">Events</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+977 9745389960">+977 9745389960</a></li><li><a href="mailto:hello@Kipaphoto.in">hello@Kipaphoto.in</a></li><li><a href="#">Chitwan, Tandi</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2024 Kipa Photography. All rights reserved.</span><a href="admin-login.html">Admin</a></div>
+</footer>
+
+<script>
+/* NAVBAR */
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>50));
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open')});
+
+/* GALLERY DATA */
+const defaultGallery = [
+  {id:1,cat:'wedding',title:'Golden Hour Wedding',icon:'fa-rings-wedding',grad:'gp-wedding',height:'280'},
+  {id:2,cat:'portrait',title:'Elegant Portrait',icon:'fa-user',grad:'gp-portrait',height:'220'},
+  {id:3,cat:'baby',title:'Newborn Joy',icon:'fa-baby',grad:'gp-baby',height:'260'},
+  {id:4,cat:'events',title:'Birthday Celebration',icon:'fa-birthday-cake',grad:'gp-events',height:'240'},
+  {id:5,cat:'wedding',title:'Bridal Bliss',icon:'fa-heart',grad:'gp-wedding',height:'300'},
+  {id:6,cat:'studio',title:'Studio Session',icon:'fa-camera',grad:'gp-studio',height:'220'},
+  {id:7,cat:'portrait',title:'Natural Light Portrait',icon:'fa-user-circle',grad:'gp-portrait',height:'260'},
+  {id:8,cat:'baby',title:'Baby Smile',icon:'fa-smile',grad:'gp-baby',height:'230'},
+  {id:9,cat:'wedding',title:'Couple First Dance',icon:'fa-music',grad:'gp-wedding',height:'280'},
+  {id:10,cat:'events',title:'Corporate Event',icon:'fa-briefcase',grad:'gp-events',height:'250'},
+  {id:11,cat:'studio',title:'Fashion Studio',icon:'fa-camera-retro',grad:'gp-studio',height:'300'},
+  {id:12,cat:'portrait',title:'Family Portrait',icon:'fa-users',grad:'gp-portrait',height:'270'},
+  {id:13,cat:'wedding',title:'Wedding Details',icon:'fa-gem',grad:'gp-wedding',height:'220'},
+  {id:14,cat:'baby',title:'Baby Milestones',icon:'fa-star',grad:'gp-baby',height:'260'},
+  {id:15,cat:'events',title:'Anniversary Party',icon:'fa-glass-cheers',grad:'gp-events',height:'240'},
+  {id:16,cat:'studio',title:'Product Shoot',icon:'fa-box',grad:'gp-studio',height:'250'},
+];
+
+function getAllPhotos() {
+  const uploaded = JSON.parse(localStorage.getItem('rp_photos') || '[]');
+  return [...defaultGallery, ...uploaded];
+}
+
+function renderGallery(filter = 'all') {
+  const grid = document.getElementById('galleryGrid');
+  const photos = getAllPhotos().filter(p => filter === 'all' || p.cat === filter);
+  grid.innerHTML = photos.map((p, i) => `
+    <div class="gallery-item" data-index="${i}" data-id="${p.id}" data-cat="${p.cat}">
+      <div class="gallery-placeholder ${p.grad}" style="height:${p.height || 240}px">
+        ${p.dataUrl ? `<img src="${p.dataUrl}" style="width:100%;height:100%;object-fit:cover" alt="${p.title}"/>` :
+          `<i class="fas ${p.icon || 'fa-camera'}" style="font-size:3rem;color:rgba(255,255,255,0.4)"></i>`}
+        <div class="gallery-overlay">
+          <i class="fas fa-expand gallery-overlay-icon"></i>
+        </div>
+        <div class="gallery-cat-badge">${p.cat}</div>
+      </div>
+    </div>
+  `).join('');
+  // click to open lightbox
+  grid.querySelectorAll('.gallery-item').forEach((el, idx) => {
+    el.addEventListener('click', () => openLightbox(idx, filter));
+  });
+}
+
+/* FILTER */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    renderGallery(this.dataset.filter);
+  });
+});
+
+/* Load from URL param */
+const urlParams = new URLSearchParams(window.location.search);
+const initCat = urlParams.get('cat') || 'all';
+document.querySelectorAll('.filter-btn').forEach(b => {
+  b.classList.toggle('active', b.dataset.filter === initCat);
+});
+renderGallery(initCat);
+
+/* LIGHTBOX */
+let lbIndex = 0, lbFilter = 'all';
+function openLightbox(index, filter) {
+  lbIndex = index; lbFilter = filter;
+  updateLightbox();
+  document.getElementById('lightbox').classList.add('open');
+}
+function updateLightbox() {
+  const photos = getAllPhotos().filter(p => lbFilter === 'all' || p.cat === lbFilter);
+  const p = photos[lbIndex];
+  if (!p) return;
+  const box = document.getElementById('lbImgBox');
+  box.innerHTML = p.dataUrl
+    ? `<img src="${p.dataUrl}" style="max-width:100%;max-height:100%;object-fit:contain" alt="${p.title}"/>`
+    : `<div style="width:100%;height:100%;background:linear-gradient(135deg,#e8c9a0,#c9a96e);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem">
+        <i class="fas ${p.icon || 'fa-camera'}" style="font-size:4rem;color:rgba(255,255,255,0.5)"></i>
+        <div style="color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.5rem">${p.title}</div>
+       </div>`;
+  document.getElementById('lbInfo').textContent = `${p.title} — ${p.cat.charAt(0).toUpperCase() + p.cat.slice(1)} | ${lbIndex + 1} / ${photos.length}`;
+}
+document.getElementById('lbPrev').addEventListener('click', () => {
+  const photos = getAllPhotos().filter(p => lbFilter === 'all' || p.cat === lbFilter);
+  lbIndex = (lbIndex - 1 + photos.length) % photos.length; updateLightbox();
+});
+document.getElementById('lbNext').addEventListener('click', () => {
+  const photos = getAllPhotos().filter(p => lbFilter === 'all' || p.cat === lbFilter);
+  lbIndex = (lbIndex + 1) % photos.length; updateLightbox();
+});
+document.getElementById('lbClose').addEventListener('click', () => document.getElementById('lightbox').classList.remove('open'));
+document.getElementById('lightbox').addEventListener('click', e => { if (e.target === document.getElementById('lightbox')) document.getElementById('lightbox').classList.remove('open'); });
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+  if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+  if (e.key === 'Escape') document.getElementById('lbClose').click();
+});
+</script>
+</body>
+</html>

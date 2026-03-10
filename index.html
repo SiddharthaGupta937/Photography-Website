@@ -1,0 +1,1104 @@
+<!-- ============================================================
+     FILE: index.html — Homepage
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kipa Photography Studio — Capturing Moments That Last Forever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --cream: #faf7f2;
+      --white: #ffffff;
+      --beige: #f5efe6;
+      --gold: #c9a96e;
+      --gold-light: #e8d5b0;
+      --gold-dark: #a07c45;
+      --warm-gray: #8c8075;
+      --text-dark: #2c2420;
+      --text-mid: #5a4e44;
+      --text-light: #9a8f85;
+      --shadow: rgba(44,36,32,0.1);
+      --shadow-lg: rgba(44,36,32,0.18);
+      --border: rgba(201,169,110,0.25);
+      --glass-bg: rgba(250,247,242,0.82);
+      --radius: 16px;
+      --radius-sm: 8px;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ===== RESET ===== */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:16px}
+    body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    ul{list-style:none}
+    button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:var(--cream)}
+    ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+    /* ===== NAVBAR ===== */
+    #navbar{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      padding:0 5%;
+      display:flex;align-items:center;justify-content:space-between;
+      height:70px;
+      background:var(--glass-bg);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      transition:var(--transition);
+    }
+    #navbar.scrolled{
+      box-shadow:0 4px 30px var(--shadow);
+      height:62px;
+    }
+    .nav-logo{
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.6rem;font-weight:600;
+      color:var(--text-dark);letter-spacing:0.03em;
+    }
+    .nav-logo span{color:var(--gold)}
+    .nav-links{display:flex;align-items:center;gap:2rem}
+    .nav-links a{
+      font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:500;
+      letter-spacing:0.1em;text-transform:uppercase;
+      color:var(--text-mid);
+      transition:color var(--transition);
+      position:relative;
+    }
+    .nav-links a::after{
+      content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+      background:var(--gold);transition:width var(--transition);
+    }
+    .nav-links a:hover{color:var(--gold-dark)}
+    .nav-links a:hover::after{width:100%}
+    .nav-links a.active{color:var(--gold-dark)}
+    .nav-links a.active::after{width:100%}
+    .nav-cta{
+      background:var(--gold);color:var(--white)!important;
+      padding:8px 20px;border-radius:30px;
+      font-size:0.78rem!important;letter-spacing:0.12em;
+    }
+    .nav-cta::after{display:none!important}
+    .nav-cta:hover{background:var(--gold-dark)!important;color:var(--white)!important}
+
+    .hamburger{
+      display:none;flex-direction:column;gap:5px;cursor:pointer;
+      background:none;border:none;padding:5px;
+    }
+    .hamburger span{
+      display:block;width:24px;height:2px;
+      background:var(--text-dark);border-radius:2px;
+      transition:var(--transition);
+    }
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    .mobile-menu{
+      display:none;position:fixed;top:70px;left:0;right:0;
+      background:var(--glass-bg);backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      padding:1.5rem 5%;
+      flex-direction:column;gap:1.2rem;
+      z-index:999;
+      animation:slideDown 0.3s ease;
+    }
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{
+      font-size:0.9rem;font-weight:500;letter-spacing:0.08em;
+      text-transform:uppercase;color:var(--text-mid);
+      padding:0.4rem 0;border-bottom:1px solid var(--border);
+    }
+    .mobile-menu a:last-child{border:none}
+
+    @keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ===== HERO ===== */
+    .hero{
+      position:relative;height:100vh;min-height:600px;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .hero-slider{
+      position:absolute;inset:0;
+    }
+    .hero-slide{
+      position:absolute;inset:0;
+      background-size:cover;background-position:center;
+      opacity:0;transition:opacity 1.2s ease;
+    }
+    .hero-slide.active{opacity:1}
+    .hero-slide::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(to bottom,rgba(44,36,32,0.15) 0%,rgba(44,36,32,0.45) 100%);
+    }
+
+    /* Beautiful gradient placeholders for hero images */
+    .hero-slide:nth-child(1){background:linear-gradient(135deg,#e8d5b0 0%,#c9a96e 40%,#a07c45 100%)}
+    .hero-slide:nth-child(2){background:linear-gradient(135deg,#f5efe6 0%,#dcc99e 50%,#b89456 100%)}
+    .hero-slide:nth-child(3){background:linear-gradient(135deg,#faf7f2 0%,#e8c9a0 50%,#c9a96e 100%)}
+
+    .hero-content{
+      position:relative;z-index:2;text-align:center;
+      padding:0 5%;max-width:900px;
+    }
+    .hero-tag{
+      display:inline-block;
+      font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:500;
+      letter-spacing:0.25em;text-transform:uppercase;
+      color:var(--gold-light);
+      margin-bottom:1.5rem;
+    }
+    .hero-title{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.8rem,7vw,5.5rem);
+      font-weight:300;color:var(--white);
+      line-height:1.1;letter-spacing:-0.01em;
+      margin-bottom:1.5rem;
+    }
+    .hero-title em{font-style:italic;font-weight:400;color:var(--gold-light)}
+    .hero-sub{
+      font-family:'Jost',sans-serif;font-size:1rem;font-weight:300;
+      color:rgba(255,255,255,0.8);letter-spacing:0.05em;
+      margin-bottom:2.5rem;
+    }
+    .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+    .btn-primary{
+      background:var(--gold);color:var(--white);
+      padding:14px 36px;border-radius:50px;
+      font-family:'Jost',sans-serif;font-size:0.82rem;
+      font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+      transition:var(--transition);
+      box-shadow:0 8px 30px rgba(201,169,110,0.4);
+    }
+    .btn-primary:hover{background:var(--gold-dark);transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,169,110,0.5)}
+    .btn-outline{
+      background:transparent;color:var(--white);
+      border:1px solid rgba(255,255,255,0.6);
+      padding:14px 36px;border-radius:50px;
+      font-family:'Jost',sans-serif;font-size:0.82rem;
+      font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+      transition:var(--transition);
+      backdrop-filter:blur(10px);
+    }
+    .btn-outline:hover{background:rgba(255,255,255,0.15);border-color:var(--white);transform:translateY(-2px)}
+
+    .hero-dots{
+      position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+      display:flex;gap:8px;z-index:3;
+    }
+    .hero-dot{
+      width:8px;height:8px;border-radius:50%;
+      background:rgba(255,255,255,0.4);
+      cursor:pointer;transition:var(--transition);
+    }
+    .hero-dot.active{background:var(--gold);width:24px;border-radius:4px}
+
+    .hero-scroll{
+      position:absolute;bottom:2rem;right:5%;z-index:3;
+      display:flex;flex-direction:column;align-items:center;gap:8px;
+      color:rgba(255,255,255,0.6);font-size:0.7rem;
+      letter-spacing:0.15em;text-transform:uppercase;
+    }
+    .hero-scroll-line{
+      width:1px;height:50px;
+      background:linear-gradient(to bottom,rgba(255,255,255,0.6),transparent);
+      animation:scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+    /* ===== SECTION STYLES ===== */
+    .section{padding:6rem 5%}
+    .section-alt{background:var(--beige)}
+    .section-header{text-align:center;margin-bottom:4rem}
+    .section-tag{
+      display:inline-block;
+      font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:500;
+      letter-spacing:0.25em;text-transform:uppercase;
+      color:var(--gold);margin-bottom:1rem;
+    }
+    .section-title{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2rem,4vw,3rem);font-weight:400;
+      color:var(--text-dark);line-height:1.2;
+      margin-bottom:1rem;
+    }
+    .section-title em{font-style:italic;color:var(--gold-dark)}
+    .section-sub{
+      font-family:'Jost',sans-serif;font-size:0.95rem;
+      color:var(--text-light);max-width:560px;margin:0 auto;
+    }
+    .gold-line{
+      width:60px;height:1px;background:var(--gold);
+      margin:1.2rem auto;
+    }
+
+    /* ===== FEATURED WORK ===== */
+    .work-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.5rem;
+    }
+    .work-card{
+      position:relative;overflow:hidden;border-radius:var(--radius);
+      aspect-ratio:4/5;cursor:pointer;
+    }
+    .work-card:nth-child(1){grid-row:span 2}
+    .work-bg{
+      width:100%;height:100%;
+      background-size:cover;background-position:center;
+      transition:transform 0.6s ease;
+    }
+    .work-card:nth-child(1) .work-bg{background:linear-gradient(135deg,#e8c9a0,#c9a96e)}
+    .work-card:nth-child(2) .work-bg{background:linear-gradient(135deg,#f5efe6,#dcc99e)}
+    .work-card:nth-child(3) .work-bg{background:linear-gradient(135deg,#faf7f2,#e8c9a0)}
+    .work-card:nth-child(4) .work-bg{background:linear-gradient(135deg,#ede0cc,#c9a96e)}
+    .work-card:nth-child(5) .work-bg{background:linear-gradient(135deg,#f5efe6,#b89456)}
+    .work-card:nth-child(6) .work-bg{background:linear-gradient(135deg,#faf7f2,#d4b07a)}
+    .work-card:hover .work-bg{transform:scale(1.08)}
+    .work-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(44,36,32,0.7) 0%,transparent 60%);
+      display:flex;flex-direction:column;justify-content:flex-end;
+      padding:1.5rem;
+      transition:var(--transition);
+    }
+    .work-cat{
+      font-size:0.68rem;font-weight:500;letter-spacing:0.2em;
+      text-transform:uppercase;color:var(--gold-light);margin-bottom:0.3rem;
+    }
+    .work-title{
+      font-family:'Cormorant Garamond',serif;font-size:1.3rem;
+      font-weight:500;color:var(--white);
+    }
+    .work-arrow{
+      position:absolute;top:1rem;right:1rem;
+      width:36px;height:36px;border-radius:50%;
+      background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--white);font-size:0.8rem;
+      opacity:0;transform:translateY(-5px);
+      transition:var(--transition);
+    }
+    .work-card:hover .work-arrow{opacity:1;transform:translateY(0)}
+
+    /* Decorative icons in work cards */
+    .work-icon{
+      position:absolute;top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      font-size:3rem;color:rgba(255,255,255,0.3);
+      pointer-events:none;
+    }
+
+    /* ===== SERVICES PREVIEW ===== */
+    .services-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;
+    }
+    .service-card{
+      background:var(--white);border-radius:var(--radius);
+      padding:2.5rem 2rem;
+      border:1px solid var(--border);
+      transition:var(--transition);
+      position:relative;overflow:hidden;
+    }
+    .service-card::before{
+      content:'';position:absolute;top:0;left:0;right:0;
+      height:3px;background:linear-gradient(to right,var(--gold),var(--gold-light));
+      transform:scaleX(0);transition:transform var(--transition);transform-origin:left;
+    }
+    .service-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px var(--shadow)}
+    .service-card:hover::before{transform:scaleX(1)}
+    .service-icon{
+      width:56px;height:56px;border-radius:var(--radius-sm);
+      background:var(--beige);display:flex;align-items:center;justify-content:center;
+      font-size:1.5rem;color:var(--gold);margin-bottom:1.5rem;
+    }
+    .service-name{
+      font-family:'Cormorant Garamond',serif;font-size:1.3rem;
+      font-weight:500;color:var(--text-dark);margin-bottom:0.8rem;
+    }
+    .service-desc{
+      font-size:0.88rem;color:var(--text-light);line-height:1.7;
+    }
+    .service-link{
+      display:inline-flex;align-items:center;gap:6px;
+      margin-top:1.2rem;font-size:0.78rem;font-weight:500;
+      letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-dark);
+      transition:gap var(--transition);
+    }
+    .service-link:hover{gap:10px}
+
+    /* ===== WHY CHOOSE US ===== */
+    .why-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+    }
+    .why-visual{
+      position:relative;
+    }
+    .why-main-img{
+      width:100%;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;
+      background:linear-gradient(135deg,#e8c9a0,#c9a96e);
+    }
+    .why-accent-img{
+      position:absolute;bottom:-2rem;right:-2rem;
+      width:55%;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;
+      background:linear-gradient(135deg,#faf7f2,#dcc99e);
+      border:4px solid var(--cream);
+    }
+    .why-badge{
+      position:absolute;top:2rem;left:-1.5rem;
+      background:var(--gold);color:var(--white);
+      padding:1.2rem;border-radius:var(--radius);
+      text-align:center;box-shadow:0 10px 40px rgba(201,169,110,0.4);
+    }
+    .why-badge-num{
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.2rem;font-weight:600;line-height:1;
+    }
+    .why-badge-text{
+      font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;
+    }
+    .why-list{display:flex;flex-direction:column;gap:1.5rem}
+    .why-item{display:flex;align-items:flex-start;gap:1.2rem}
+    .why-item-icon{
+      width:48px;height:48px;min-width:48px;
+      border-radius:50%;background:var(--beige);
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.1rem;color:var(--gold);
+    }
+    .why-item-title{
+      font-family:'Cormorant Garamond',serif;font-size:1.15rem;
+      font-weight:500;color:var(--text-dark);margin-bottom:0.3rem;
+    }
+    .why-item-desc{font-size:0.87rem;color:var(--text-light);line-height:1.7}
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-wrap{position:relative;overflow:hidden}
+    .testimonials-slider{
+      display:flex;gap:1.5rem;
+      transition:transform 0.5s ease;
+    }
+    .testimonial-card{
+      min-width:340px;flex:0 0 340px;
+      background:var(--white);border-radius:var(--radius);
+      padding:2.5rem;border:1px solid var(--border);
+    }
+    .test-stars{color:var(--gold);font-size:0.9rem;margin-bottom:1.2rem}
+    .test-text{
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.1rem;font-style:italic;color:var(--text-mid);
+      line-height:1.7;margin-bottom:1.5rem;
+    }
+    .test-author{display:flex;align-items:center;gap:1rem}
+    .test-avatar{
+      width:44px;height:44px;border-radius:50%;
+      background:var(--beige);display:flex;align-items:center;justify-content:center;
+      font-family:'Cormorant Garamond',serif;font-size:1.1rem;
+      font-weight:600;color:var(--gold-dark);
+      flex-shrink:0;
+    }
+    .test-name{font-size:0.9rem;font-weight:500;color:var(--text-dark)}
+    .test-shoot{font-size:0.75rem;color:var(--text-light);letter-spacing:0.05em}
+    .testimonials-nav{
+      display:flex;justify-content:center;gap:1rem;margin-top:2rem;
+    }
+    .test-nav-btn{
+      width:44px;height:44px;border-radius:50%;
+      border:1px solid var(--border);
+      background:var(--white);color:var(--gold-dark);
+      display:flex;align-items:center;justify-content:center;
+      font-size:0.9rem;transition:var(--transition);cursor:pointer;
+    }
+    .test-nav-btn:hover{background:var(--gold);color:var(--white);border-color:var(--gold)}
+
+    /* ===== INSTAGRAM FEED ===== */
+    .instagram-grid{
+      display:grid;grid-template-columns:repeat(6,1fr);gap:4px;
+    }
+    .insta-item{
+      aspect-ratio:1;overflow:hidden;cursor:pointer;position:relative;
+    }
+    .insta-bg{
+      width:100%;height:100%;
+      background-size:cover;background-position:center;
+      transition:transform 0.4s ease;
+    }
+    .insta-item:nth-child(1) .insta-bg{background:linear-gradient(135deg,#e8c9a0,#c9a96e)}
+    .insta-item:nth-child(2) .insta-bg{background:linear-gradient(135deg,#f5efe6,#dcc99e)}
+    .insta-item:nth-child(3) .insta-bg{background:linear-gradient(135deg,#faf7f2,#e8c9a0)}
+    .insta-item:nth-child(4) .insta-bg{background:linear-gradient(135deg,#ede0cc,#c9a96e)}
+    .insta-item:nth-child(5) .insta-bg{background:linear-gradient(135deg,#f5efe6,#b89456)}
+    .insta-item:nth-child(6) .insta-bg{background:linear-gradient(135deg,#faf7f2,#d4b07a)}
+    .insta-item:hover .insta-bg{transform:scale(1.08)}
+    .insta-overlay{
+      position:absolute;inset:0;
+      background:rgba(44,36,32,0.4);
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;transition:var(--transition);
+    }
+    .insta-item:hover .insta-overlay{opacity:1}
+    .insta-icon{color:var(--white);font-size:1.3rem}
+
+    /* ===== PHOTO ICONS IN PLACEHOLDERS ===== */
+    .img-placeholder-icon{
+      position:absolute;top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      font-size:3rem;color:rgba(255,255,255,0.4);
+      pointer-events:none;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section{
+      background:linear-gradient(135deg,var(--text-dark) 0%,#3d2f27 100%);
+      text-align:center;padding:6rem 5%;
+    }
+    .cta-tag{
+      font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;
+      color:var(--gold-light);margin-bottom:1rem;
+    }
+    .cta-title{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2rem,4vw,3.2rem);font-weight:400;
+      color:var(--white);margin-bottom:1.5rem;line-height:1.2;
+    }
+    .cta-sub{color:rgba(255,255,255,0.6);margin-bottom:2.5rem;font-size:0.95rem}
+
+    /* ===== FOOTER ===== */
+    .footer{background:var(--text-dark);color:rgba(255,255,255,0.7);padding:4rem 5% 2rem}
+    .footer-grid{
+      display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+      margin-bottom:3rem;
+    }
+    .footer-brand .nav-logo{color:var(--white)}
+    .footer-brand p{margin-top:1rem;font-size:0.87rem;line-height:1.7;max-width:260px}
+    .footer-social{display:flex;gap:12px;margin-top:1.5rem}
+    .footer-social a{
+      width:36px;height:36px;border-radius:50%;
+      border:1px solid rgba(255,255,255,0.15);
+      display:flex;align-items:center;justify-content:center;
+      font-size:0.85rem;color:rgba(255,255,255,0.5);
+      transition:var(--transition);
+    }
+    .footer-social a:hover{border-color:var(--gold);color:var(--gold)}
+    .footer-col h4{
+      font-family:'Cormorant Garamond',serif;font-size:1.1rem;
+      font-weight:500;color:var(--white);margin-bottom:1.2rem;
+    }
+    .footer-col ul li{margin-bottom:0.7rem}
+    .footer-col ul li a{
+      font-size:0.85rem;color:rgba(255,255,255,0.5);
+      transition:color var(--transition);
+    }
+    .footer-col ul li a:hover{color:var(--gold)}
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,0.08);
+      padding-top:2rem;display:flex;justify-content:space-between;align-items:center;
+      flex-wrap:wrap;gap:1rem;font-size:0.8rem;
+    }
+    .footer-bottom a{color:var(--gold);transition:opacity var(--transition)}
+    .footer-bottom a:hover{opacity:0.7}
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .whatsapp-float{
+      position:fixed;bottom:2rem;right:2rem;z-index:900;
+      width:56px;height:56px;border-radius:50%;
+      background:#25D366;color:var(--white);
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.5rem;
+      box-shadow:0 6px 30px rgba(37,211,102,0.4);
+      transition:var(--transition);
+      animation:pulse-whatsapp 3s infinite;
+    }
+    .whatsapp-float:hover{transform:scale(1.1);background:#128c7e}
+    @keyframes pulse-whatsapp{
+      0%,100%{box-shadow:0 6px 30px rgba(37,211,102,0.4)}
+      50%{box-shadow:0 6px 50px rgba(37,211,102,0.7)}
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox{
+      display:none;position:fixed;inset:0;z-index:2000;
+      background:rgba(0,0,0,0.92);backdrop-filter:blur(10px);
+      align-items:center;justify-content:center;
+    }
+    .lightbox.open{display:flex}
+    .lightbox-inner{
+      position:relative;max-width:90vw;max-height:90vh;
+    }
+    .lightbox-img{
+      max-width:90vw;max-height:85vh;
+      object-fit:contain;border-radius:4px;
+    }
+    .lightbox-close{
+      position:absolute;top:-2rem;right:-1rem;
+      color:var(--white);font-size:1.5rem;cursor:pointer;
+      transition:var(--transition);
+    }
+    .lightbox-close:hover{color:var(--gold)}
+    .lightbox-nav{
+      position:fixed;top:50%;transform:translateY(-50%);
+      width:48px;height:48px;border-radius:50%;
+      background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.2);
+      color:var(--white);font-size:1.1rem;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      transition:var(--transition);
+    }
+    .lightbox-nav:hover{background:var(--gold)}
+    .lightbox-prev{left:1rem}
+    .lightbox-next{right:1rem}
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal{
+      opacity:0;transform:translateY(30px);
+      transition:opacity 0.7s ease,transform 0.7s ease;
+    }
+    .reveal.revealed{opacity:1;transform:translateY(0)}
+    .reveal-left{
+      opacity:0;transform:translateX(-30px);
+      transition:opacity 0.7s ease,transform 0.7s ease;
+    }
+    .reveal-left.revealed{opacity:1;transform:translateX(0)}
+    .reveal-right{
+      opacity:0;transform:translateX(30px);
+      transition:opacity 0.7s ease,transform 0.7s ease;
+    }
+    .reveal-right.revealed{opacity:1;transform:translateX(0)}
+    .reveal-delay-1{transition-delay:0.1s}
+    .reveal-delay-2{transition-delay:0.2s}
+    .reveal-delay-3{transition-delay:0.3s}
+    .reveal-delay-4{transition-delay:0.4s}
+    .reveal-delay-5{transition-delay:0.5s}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:1024px){
+      .work-grid{grid-template-columns:repeat(2,1fr)}
+      .work-card:nth-child(1){grid-row:span 1}
+      .why-grid{grid-template-columns:1fr}
+      .why-visual{max-width:500px;margin:0 auto}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .instagram-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:768px){
+      .nav-links{display:none}
+      .hamburger{display:flex}
+      .work-grid{grid-template-columns:repeat(2,1fr)}
+      .section{padding:4rem 5%}
+      .why-visual{display:none}
+      .footer-grid{grid-template-columns:1fr}
+      .instagram-grid{grid-template-columns:repeat(3,1fr)}
+      .testimonial-card{min-width:280px;flex:0 0 280px}
+    }
+    @media(max-width:480px){
+      .work-grid{grid-template-columns:1fr}
+      .instagram-grid{grid-template-columns:repeat(2,1fr)}
+      .hero-btns{flex-direction:column;align-items:center}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Kipa <span>Photography</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="client-portal.html" class="nav-cta">Client Portal</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="services.html">Services</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="booking.html">Booking</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="client-portal.html">Client Portal</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-slider" id="heroSlider">
+    <div class="hero-slide active">
+      <i class="fas fa-camera img-placeholder-icon" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:6rem;color:rgba(255,255,255,0.15)"></i>
+    </div>
+    <div class="hero-slide">
+      <i class="fas fa-heart img-placeholder-icon" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:6rem;color:rgba(255,255,255,0.15)"></i>
+    </div>
+    <div class="hero-slide">
+      <i class="fas fa-star img-placeholder-icon" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:6rem;color:rgba(255,255,255,0.15)"></i>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">Professional Photography Studio</div>
+    <h1 class="hero-title">Capturing <em>Moments</em><br>That Last Forever</h1>
+    <p class="hero-sub">Where every frame tells a timeless story of love, joy, and connection.</p>
+    <div class="hero-btns">
+      <a href="portfolio.html" class="btn-primary">View Portfolio</a>
+      <a href="booking.html" class="btn-outline">Book a Session</a>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots">
+    <div class="hero-dot active" data-index="0"></div>
+    <div class="hero-dot" data-index="1"></div>
+    <div class="hero-dot" data-index="2"></div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ===== FEATURED WORK ===== -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">Our Work</div>
+    <h2 class="section-title">Featured <em>Collections</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-sub">Every photograph captures a unique emotion and tells a story worth remembering.</p>
+  </div>
+  <div class="work-grid">
+    <a href="portfolio.html?cat=wedding" class="work-card reveal">
+      <div class="work-bg"></div>
+      <i class="fas fa-rings-wedding work-icon"></i>
+      <div class="work-overlay">
+        <div class="work-cat">Category</div>
+        <div class="work-title">Wedding Stories</div>
+      </div>
+      <div class="work-arrow"><i class="fas fa-arrow-right"></i></div>
+    </a>
+    <a href="portfolio.html?cat=portrait" class="work-card reveal reveal-delay-1">
+      <div class="work-bg"></div>
+      <i class="fas fa-user work-icon"></i>
+      <div class="work-overlay">
+        <div class="work-cat">Category</div>
+        <div class="work-title">Portraits</div>
+      </div>
+      <div class="work-arrow"><i class="fas fa-arrow-right"></i></div>
+    </a>
+    <a href="portfolio.html?cat=baby" class="work-card reveal reveal-delay-2">
+      <div class="work-bg"></div>
+      <i class="fas fa-baby work-icon"></i>
+      <div class="work-overlay">
+        <div class="work-cat">Category</div>
+        <div class="work-title">Baby Shoots</div>
+      </div>
+      <div class="work-arrow"><i class="fas fa-arrow-right"></i></div>
+    </a>
+    <a href="portfolio.html?cat=events" class="work-card reveal reveal-delay-3">
+      <div class="work-bg"></div>
+      <i class="fas fa-calendar-star work-icon"></i>
+      <div class="work-overlay">
+        <div class="work-cat">Category</div>
+        <div class="work-title">Events</div>
+      </div>
+      <div class="work-arrow"><i class="fas fa-arrow-right"></i></div>
+    </a>
+    <a href="portfolio.html?cat=couple" class="work-card reveal reveal-delay-4">
+      <div class="work-bg"></div>
+      <i class="fas fa-heart work-icon"></i>
+      <div class="work-overlay">
+        <div class="work-cat">Category</div>
+        <div class="work-title">Couple Shoot</div>
+      </div>
+      <div class="work-arrow"><i class="fas fa-arrow-right"></i></div>
+    </a>
+    <a href="portfolio.html?cat=studio" class="work-card reveal reveal-delay-5">
+      <div class="work-bg"></div>
+      <i class="fas fa-camera-retro work-icon"></i>
+      <div class="work-overlay">
+        <div class="work-cat">Category</div>
+        <div class="work-title">Studio Photography</div>
+      </div>
+      <div class="work-arrow"><i class="fas fa-arrow-right"></i></div>
+    </a>
+  </div>
+</section>
+
+<!-- ===== SERVICES PREVIEW ===== -->
+<section class="section section-alt">
+  <div class="section-header reveal">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">Our <em>Services</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-sub">Professional photography services tailored to your most precious moments.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-rings-wedding"></i></div>
+      <div class="service-name">Wedding Photography</div>
+      <p class="service-desc">Complete wedding coverage from pre-wedding shoots to the reception. Beautifully documenting every moment of your special day.</p>
+      <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon"><i class="fas fa-user-circle"></i></div>
+      <div class="service-name">Portrait Photography</div>
+      <p class="service-desc">Expressive portrait sessions that capture your personality and create lasting professional impressions.</p>
+      <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon"><i class="fas fa-calendar-check"></i></div>
+      <div class="service-name">Event Coverage</div>
+      <p class="service-desc">Professional event photography for corporate events, birthdays, and special celebrations.</p>
+      <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon"><i class="fas fa-baby"></i></div>
+      <div class="service-name">Baby Shoot</div>
+      <p class="service-desc">Adorable newborn and baby photography sessions in our comfortable home studio with soft, natural lighting.</p>
+      <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal reveal-delay-4">
+      <div class="service-icon"><i class="fas fa-users"></i></div>
+      <div class="service-name">Family Portrait</div>
+      <p class="service-desc">Beautiful family portraits that capture the love and bond that makes your family unique.</p>
+      <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal reveal-delay-5">
+      <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="service-name">Graduation Shoot</div>
+      <p class="service-desc">Celebrate your milestone with elegant graduation portraits that commemorate your achievement.</p>
+      <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="section">
+  <div class="why-grid">
+    <div class="why-visual reveal-left">
+      <div class="why-main-img">
+        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">
+          <i class="fas fa-camera" style="font-size:5rem;color:rgba(255,255,255,0.4)"></i>
+        </div>
+      </div>
+      <div class="why-accent-img">
+        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">
+          <i class="fas fa-heart" style="font-size:3rem;color:rgba(201,169,110,0.5)"></i>
+        </div>
+      </div>
+      <div class="why-badge">
+        <div class="why-badge-num">5+</div>
+        <div class="why-badge-text">Years of<br>Experience</div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-tag">Why Us</div>
+      <h2 class="section-title" style="text-align:left">Why <em>Choose</em> Us</h2>
+      <div class="gold-line" style="margin-left:0"></div>
+      <p style="font-size:0.92rem;color:var(--text-light);margin-bottom:2rem;line-height:1.8">
+        We bring artistry, professionalism, and warmth to every session, ensuring you feel comfortable and your photos look extraordinary.
+      </p>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-item-icon"><i class="fas fa-magic"></i></div>
+          <div>
+            <div class="why-item-title">Professional Editing</div>
+            <div class="why-item-desc">Expert post-processing with color grading, retouching, and artistic enhancements.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon"><i class="fas fa-image"></i></div>
+          <div>
+            <div class="why-item-title">High Resolution Images</div>
+            <div class="why-item-desc">Full-resolution digital files delivered in premium quality, ready for print or display.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon"><i class="fas fa-home"></i></div>
+          <div>
+            <div class="why-item-title">Comfortable Home Studio</div>
+            <div class="why-item-desc">A warm, relaxed atmosphere that helps you feel at ease and look your best.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon"><i class="fas fa-tag"></i></div>
+          <div>
+            <div class="why-item-title">Affordable Packages</div>
+            <div class="why-item-desc">Transparent pricing with packages designed to fit every budget without compromising quality.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon"><i class="fas fa-bolt"></i></div>
+          <div>
+            <div class="why-item-title">Fast Delivery</div>
+            <div class="why-item-desc">Edited photos delivered within 7-10 business days via secure private online gallery.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section section-alt">
+  <div class="section-header reveal">
+    <div class="section-tag">Client Love</div>
+    <h2 class="section-title">What Clients <em>Say</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-sub">Real stories from our happy clients who trusted us with their precious memories.</p>
+  </div>
+  <div class="testimonials-wrap">
+    <div class="testimonials-slider" id="testimonialsSlider">
+      <!-- Dynamic testimonials will be injected here -->
+    </div>
+  </div>
+  <div class="testimonials-nav">
+    <button class="test-nav-btn" id="testPrev"><i class="fas fa-chevron-left"></i></button>
+    <button class="test-nav-btn" id="testNext"><i class="fas fa-chevron-right"></i></button>
+  </div>
+</section>
+
+<!-- ===== INSTAGRAM FEED ===== -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">@Kipaphotography</div>
+    <h2 class="section-title">Follow Our <em>Instagram</em></h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="instagram-grid reveal">
+    <div class="insta-item">
+      <div class="insta-bg"></div>
+      <div class="insta-overlay"><i class="fab fa-instagram insta-icon"></i></div>
+    </div>
+    <div class="insta-item">
+      <div class="insta-bg"></div>
+      <div class="insta-overlay"><i class="fab fa-instagram insta-icon"></i></div>
+    </div>
+    <div class="insta-item">
+      <div class="insta-bg"></div>
+      <div class="insta-overlay"><i class="fab fa-instagram insta-icon"></i></div>
+    </div>
+    <div class="insta-item">
+      <div class="insta-bg"></div>
+      <div class="insta-overlay"><i class="fab fa-instagram insta-icon"></i></div>
+    </div>
+    <div class="insta-item">
+      <div class="insta-bg"></div>
+      <div class="insta-overlay"><i class="fab fa-instagram insta-icon"></i></div>
+    </div>
+    <div class="insta-item">
+      <div class="insta-bg"></div>
+      <div class="insta-overlay"><i class="fab fa-instagram insta-icon"></i></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2rem">
+    <a href="https://instagram.com" target="_blank" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px">
+      <i class="fab fa-instagram"></i> Follow on Instagram
+    </a>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="reveal">
+    <div class="cta-tag">Let's Create Together</div>
+    <h2 class="cta-title">Ready to Capture<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-light)">Your Moment?</em></h2>
+    <p class="cta-sub">Don't let precious memories fade away. Book your session today and let us create timeless art from your story.</p>
+    <a href="booking.html" class="btn-primary" style="font-size:0.85rem">Book Now — It's Simple</a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Kipa <span style="color:var(--gold)">Photography</span></div>
+      <p>A home-based photography studio dedicated to capturing life's most beautiful and meaningful moments with artistry and care.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Wedding Photography</a></li>
+        <li><a href="services.html">Portrait Sessions</a></li>
+        <li><a href="services.html">Baby Shoots</a></li>
+        <li><a href="services.html">Family Portraits</a></li>
+        <li><a href="services.html">Event Coverage</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+977 9876543210">+977 9745389960</a></li>
+        <li><a href="mailto:hello@Kipaphoto.in">hello@Kipaphoto.in</a></li>
+        <li><a href="#">Chitwan, Tandi</a></li>
+        <li><a href="booking.html">Book a Session</a></li>
+        <li><a href="client-portal.html">Client Portal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Kipa Photography Studio. All rights reserved.</span>
+    <span>Designed with <span style="color:var(--gold)">♥</span> | <a href="admin-login.html">Admin</a></span>
+  </div>
+</footer>
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<a href="https://wa.me/919876543210?text=Hi%20Kipa!%20I'd%20like%20to%20book%20a%20photography%20session." target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-nav lightbox-prev" id="lbPrev"><i class="fas fa-chevron-left"></i></button>
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lbClose"><i class="fas fa-times"></i></button>
+    <div id="lbContent" style="width:400px;height:300px;background:var(--beige);border-radius:8px;display:flex;align-items:center;justify-content:center">
+      <i class="fas fa-camera" style="font-size:3rem;color:var(--gold)"></i>
+    </div>
+  </div>
+  <button class="lightbox-nav lightbox-next" id="lbNext"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<script>
+/* ===== NAVBAR SCROLL ===== */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+/* ===== HAMBURGER MENU ===== */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+
+/* ===== HERO SLIDER ===== */
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+let currentSlide = 0;
+let slideInterval;
+
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = (n + slides.length) % slides.length;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+function startSlider() {
+  slideInterval = setInterval(() => goToSlide(currentSlide + 1), 5000);
+}
+
+dots.forEach(dot => {
+  dot.addEventListener('click', () => {
+    clearInterval(slideInterval);
+    goToSlide(parseInt(dot.dataset.index));
+    startSlider();
+  });
+});
+startSlider();
+
+/* ===== SCROLL REVEAL ===== */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('revealed');
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ===== TESTIMONIALS ===== */
+const defaultTestimonials = [
+  { name: 'Priya Sharma', shoot: 'Wedding Photography', rating: 5, text: 'Kipa captured our wedding day so beautifully. Every emotion, every detail was preserved perfectly. We cry happy tears every time we look at the album!' },
+  { name: 'Amit & Neha', shoot: 'Couple Shoot', rating: 5, text: 'The couple shoot was magical. Kipa made us feel so comfortable and natural. The photos are absolutely stunning — better than we ever imagined!' },
+  { name: 'Sunita Patel', shoot: 'Baby Shoot', rating: 5, text: 'Our babys newborn photos are the most precious things we own. The studio was so warm and safe. Kipa has a gift with babies!' },
+  { name: 'Rohit Mehra', shoot: 'Family Portrait', rating: 5, text: 'We got our family portraits done and they came out perfect. The lighting, the poses, the editing — everything was top notch. Highly recommend!' },
+  { name: 'Ananya Gupta', shoot: 'Graduation Shoot', rating: 5, text: 'My graduation photos are incredible! Kipa knew exactly how to capture the joy of the moment. These will be treasured for a lifetime.' }
+];
+
+function renderTestimonials() {
+  const saved = JSON.parse(localStorage.getItem('rp_feedback') || '[]');
+  const approved = saved.filter(f => f.approved);
+  const all = [...approved, ...defaultTestimonials];
+  const slider = document.getElementById('testimonialsSlider');
+  slider.innerHTML = all.map(t => `
+    <div class="testimonial-card">
+      <div class="test-stars">${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</div>
+      <div class="test-text">"${t.text}"</div>
+      <div class="test-author">
+        <div class="test-avatar">${t.name.charAt(0)}</div>
+        <div>
+          <div class="test-name">${t.name}</div>
+          <div class="test-shoot">${t.shoot}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+renderTestimonials();
+
+/* Testimonials Nav */
+let testOffset = 0;
+document.getElementById('testNext').addEventListener('click', () => {
+  const card = document.querySelector('.testimonial-card');
+  if (!card) return;
+  const w = card.offsetWidth + 24;
+  const slider = document.getElementById('testimonialsSlider');
+  const max = slider.children.length - 1;
+  testOffset = Math.min(testOffset + 1, max);
+  slider.style.transform = `translateX(-${testOffset * w}px)`;
+});
+document.getElementById('testPrev').addEventListener('click', () => {
+  const card = document.querySelector('.testimonial-card');
+  if (!card) return;
+  const w = card.offsetWidth + 24;
+  const slider = document.getElementById('testimonialsSlider');
+  testOffset = Math.max(testOffset - 1, 0);
+  slider.style.transform = `translateX(-${testOffset * w}px)`;
+});
+
+/* ===== LIGHTBOX ===== */
+document.getElementById('lbClose').addEventListener('click', () => {
+  document.getElementById('lightbox').classList.remove('open');
+});
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('lightbox')) {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
